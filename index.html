@@ -811,7 +811,7 @@
             if (btn.dataset.flashing) return;
             btn.dataset.flashing = '1';
             var orig = btn.innerHTML;
-            btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+            btn.innerHTML = btn.classList.contains('copy-inline') ? '<i class="fas fa-check"></i>' : '<i class="fas fa-check"></i> Copied';
             setTimeout(function() { btn.innerHTML = orig; delete btn.dataset.flashing; }, 1500);
         }
         // execCommand fallback for browsers/contexts without the async clipboard API.
