@@ -260,6 +260,13 @@
 
             <div class="install-grid">
                 <div class="install-option">
+                    <h3><i class="fas fa-code-branch"></i> Source code</h3>
+                    <p>Or clone the repo and run it yourself.</p>
+                    <div class="install-cmd small"><code id="cloneCmd">git clone https://github.com/SchooiCodes/smt</code></div>
+                    <button class="copy-btn small" type="button"><i class="fas fa-copy"></i></button>
+                    <a href="https://github.com/SchooiCodes/smt" class="btn btn-outline-sm" target="_blank" rel="noopener"><i class="fas fa-star"></i> Star on GitHub</a>
+                </div>
+                <div class="install-option">
                     <h3><i class="fas fa-link"></i> Mirrors</h3>
                     <p>Same installer, different address. Tap to copy.</p>
                     <ul class="mirror-list">
@@ -267,22 +274,20 @@
                         <li><button type="button" class="mirror-pick" data-cmd="irm &quot;https://getsmt.ftp.sh/&quot; | iex"><code>irm "https://getsmt.ftp.sh/" | iex</code><i class="fas fa-copy"></i></button></li>
                         <li><button type="button" class="mirror-pick" data-cmd="irm &quot;https://getsmt.us.to/&quot; | iex"><code>irm "https://getsmt.us.to/" | iex</code><i class="fas fa-copy"></i></button></li>
                     </ul>
-                    <span class="option-tag">Fallbacks - same installer</span>
-                </div>
-                <div class="install-option">
-                    <h3><i class="fas fa-code-branch"></i> Source code</h3>
-                    <p>Or clone the repo and run it yourself.</p>
-                    <div class="install-cmd small"><code id="cloneCmd">git clone https://github.com/SchooiCodes/smt</code></div>
-                    <button class="copy-btn small" type="button"><i class="fas fa-copy"></i></button>
-                    <a href="https://github.com/SchooiCodes/smt" class="btn btn-outline-sm" target="_blank" rel="noopener"><i class="fas fa-star"></i> Star on GitHub</a>
                 </div>
             </div>
             <div class="install-block" id="verify">
-                <div class="install-label"><i class="fas fa-shield-alt"></i> Verify before you run</div>
-                <p class="install-note" style="border:none;margin:0;padding:0 0 14px;">SMT isn't code-signed, so SmartScreen and Defender will warn on first run. That's expected - verify the download instead of allowing blindly. After downloading, run <code>Get-FileHash "Schooi's Multitool Setup.exe"</code> and compare the output with the live hash of the current release:</p>
-                <div class="install-cmd"><code id="setupHash">fetching live hash...</code></div>
-                <button class="copy-btn" id="hashCopyBtn" type="button" disabled><i class="fas fa-copy"></i> Copy hash</button>
-                <p class="install-note">Also scanned on <a id="vtLink" href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a> (link points at this exact hash once loaded). First run: <strong>1.</strong> open PowerShell as admin and paste the command above. <strong>2.</strong> when flagged, verify the hash, then allow. <strong>3.</strong> pick a number in the console menu.</p>
+                <div class="install-label"><i class="fas fa-shield-alt"></i> Why Windows may flag this</div>
+                <p class="install-note" style="border:none;margin:0;padding:0;">SMT isn't code-signed. Windows SmartScreen and Defender warn on first run because the app has no recognised signing certificate yet - not because anything is wrong. It's expected. The download comes over HTTPS straight from GitHub, and everything is open source - see <a href="install-script.html">what the command does</a>. Nothing to worry about; verify below if you want to be sure.</p>
+                <details class="verify-dropdown">
+                    <summary><i class="fas fa-shield-alt"></i> Verify before you run <span class="summary-hint">optional</span></summary>
+                    <div class="verify-body">
+                        <p class="install-note" style="border:none;margin:0;padding:0 0 14px;">After downloading, run <code>Get-FileHash "Schooi's Multitool Setup.exe"</code> and compare the output with the live hash of the current release:</p>
+                        <div class="install-cmd"><code id="setupHash">fetching live hash...</code></div>
+                        <button class="copy-btn" id="hashCopyBtn" type="button" disabled><i class="fas fa-copy"></i> Copy hash</button>
+                        <p class="install-note" style="margin-bottom:0;">Also scanned on <a id="vtLink" href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a> (link points at this exact hash once loaded). First run: <strong>1.</strong> open PowerShell as admin and paste the command above. <strong>2.</strong> when flagged, verify the hash, then allow. <strong>3.</strong> pick a number in the console menu.</p>
+                    </div>
+                </details>
             </div>
         </div>
     </section>

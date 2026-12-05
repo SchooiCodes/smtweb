@@ -1312,6 +1312,16 @@ section {
     color: var(--text-primary);
 }
 .install-option h3 i { color: var(--accent); }
+/* source-code block: same treatment as the nerdy card's codeblock, own accent colors */
+.install-grid .install-option .install-cmd {
+    position: relative;
+    width: 100%;
+    font-size: 0.9rem;
+    overflow: hidden;
+    scrollbar-width: none;
+}
+.install-grid .install-option .install-cmd::-webkit-scrollbar { display: none; }
+.install-grid .install-option .install-cmd code { white-space: pre-wrap; word-break: break-word; }
 .install-option p { color: var(--text-secondary); margin-bottom: 12px; font-size: 0.92rem; }
 .mirror-list { list-style: none; display: grid; gap: 8px; margin-bottom: 12px; }
 .mirror-list code {
@@ -1482,6 +1492,35 @@ body.light-mode .recommended-pair .setup-block {
 @media (max-width: 380px) {
     .recommended-pair .install-block { padding: 20px 14px; }
 }
+
+/* ===== Verify dropdown (collapsed by default) ===== */
+.verify-dropdown {
+    flex-basis: 100%;
+    width: 100%;
+    margin-top: 18px;
+    border-top: 1px solid var(--card-border);
+    padding-top: 14px;
+}
+.verify-dropdown > summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.verify-dropdown > summary::-webkit-details-marker { display: none; }
+.verify-dropdown > summary::before {
+    content: "\25B8";
+    color: var(--accent);
+    transition: transform 0.2s ease;
+}
+.verify-dropdown[open] > summary::before { transform: rotate(90deg); }
+.verify-dropdown > summary i { color: var(--accent); }
+.verify-dropdown .summary-hint { font-size: 0.75rem; color: var(--text-dim); font-weight: 500; }
+.verify-dropdown .verify-body { margin-top: 14px; }
+.verify-dropdown .verify-body .install-cmd { margin-bottom: 12px; }
 
 /* ===== Revamp: terminal hero / bento boot / TOOL tags ===== */
 .hero-inner {
