@@ -735,6 +735,15 @@ section {
     background: #FF0000;
 }
 
+.social-link.instagram {
+    background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
+}
+
+.social-link.tiktok {
+    background: #010101;
+    color: #ffffff;
+}
+
 .social-link:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
