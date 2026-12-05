@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'; connect-src 'self'">
+    <title>Install script, explained | Schooi's Multitool</title>
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+    <link rel="canonical" href="https://smt.xubi.org/install-script.html">
+    <meta name="description" content="A plain-language look at the PowerShell command SMT recommends: what it checks, what it downloads, what it changes, and what it cleans up.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Schooi's Multitool">
+    <meta property="og:title" content="Install script, explained | Schooi's Multitool">
+    <meta property="og:description" content="A plain-language look at the PowerShell command SMT recommends: what it checks, what it downloads, what it changes, and what it cleans up.">
+    <meta property="og:url" content="https://smt.xubi.org/install-script.html">
+    <meta property="og:image" content="https://smt.xubi.org/images/SMT.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Install script, explained | Schooi's Multitool">
+    <meta name="twitter:description" content="A plain-language look at the PowerShell command SMT recommends: what it checks, what it downloads, what it changes, and what it cleans up.">
+    <meta name="twitter:image" content="https://smt.xubi.org/images/SMT.png">
+    <meta name="theme-color" content="#6366f1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .script-hero { padding: 140px 24px 44px; text-align: center; background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2)); color: #fff; }
+        .script-hero h1 { font-family: var(--display); font-size: 2.6rem; font-weight: 800; margin-bottom: 8px; }
+        .script-hero p { opacity: 0.92; max-width: 640px; margin: 0 auto; line-height: 1.6; }
+        .updated { font-size: 0.9rem; opacity: 0.75; margin-top: 10px; }
+        .script-content { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+        .script-content h2 { font-family: var(--display); font-size: 1.55rem; margin: 44px 0 14px; color: var(--text-primary); }
+        .script-content h2:first-child { margin-top: 0; }
+        .script-content p, .script-content li { color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+        .script-content ul { padding-left: 22px; margin-bottom: 12px; }
+        .script-content a { color: var(--accent); }
+        .lead { font-size: 1.08rem; color: var(--text-primary); }
+        .cmd-card { background: var(--bg-secondary); border: 1px solid var(--card-border); border-radius: 12px; padding: 20px 22px; margin: 24px 0; overflow-x: auto; }
+        .cmd-card code { font-family: var(--mono); font-size: 0.95rem; color: var(--text-primary); white-space: nowrap; }
+        .cmd-card .cmd-label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 10px; }
+        .step { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--card-border); }
+        .step:last-child { border-bottom: 1px solid var(--card-border); }
+        .step-num { width: 34px; height: 34px; border-radius: 9px; background: var(--card-bg); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 600; color: var(--accent); }
+        .step h3 { font-size: 1.05rem; color: var(--text-primary); margin-bottom: 6px; }
+        .step p { margin-bottom: 0; }
+        .step code, .script-content p code { font-family: var(--mono); font-size: 0.88em; background: var(--bg-secondary); border: 1px solid var(--card-border); padding: 1px 5px; border-radius: 4px; color: var(--text-primary); }
+        .fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+        .fact { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 18px 20px; }
+        .fact h3 { font-size: 0.98rem; color: var(--text-primary); margin-bottom: 6px; }
+        .fact h3 i { color: var(--accent); margin-right: 8px; }
+        .fact p { margin: 0; font-size: 0.93rem; }
+        .callout { border-left: 3px solid var(--accent); background: var(--card-bg); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 24px 0; }
+        .callout p { margin: 0; }
+        .source-list { list-style: none; padding: 0; }
+        .source-list li { padding: 10px 0; border-bottom: 1px solid var(--card-border); }
+        .source-list li:last-child { border-bottom: 0; }
+        @media (max-width: 600px) {
+            .script-hero h1 { font-size: 2.1rem; }
+            .step { grid-template-columns: 1fr; gap: 8px; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smt.xubi.org/"},
+        {"@type": "ListItem", "position": 2, "name": "Install script, explained", "item": "https://smt.xubi.org/install-script.html"}
+      ]
+    }
+    </script>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="./" class="nav-logo"><img src="images/smt.ico" alt="SMT" class="nav-logo-img"></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="./#about">About</a></li>
+                <li><a href="features/">Tools</a></li>
+                <li><a href="./#install" class="nav-install">Install</a></li>
+                <li><a href="./#share">Share</a></li>
+                <li><a href="./#contact">Contact</a></li>
+                <li><button id="darkModeToggle" class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button></li>
+            </ul>
+            <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <div id="offlineBanner" class="offline-banner" hidden role="status">
+        <i class="fas fa-wifi"></i> You're offline - some things may not load.
+    </div>
+
+    <main id="main" tabindex="-1">
+        <section class="script-hero">
+            <h1>Install script, explained</h1>
+            <p>What the recommended PowerShell command actually does, in plain language.</p>
+            <p class="updated">Last reviewed: 5 December 2026</p>
+        </section>
+
+        <section class="script-content">
+            <p class="lead">The command on the install page downloads a short PowerShell script and runs it. That script downloads the official setup, runs it, and clears up after itself. Here is every step.</p>
+
+            <h2>The command</h2>
+            <div class="cmd-card">
+                <span class="cmd-label">Paste into PowerShell as admin</span>
+                <code>irm "https://smt.gleeze.com/" | iex</code>
+            </div>
+            <p><code>irm</code> is <code>Invoke-RestMethod</code>. It fetches the text at that address. The pipe sends that text to <code>iex</code> (<code>Invoke-Expression</code>), which runs it as PowerShell right there. Nothing is saved to disk first. The <a href="https://smt.gleeze.com/" target="_blank" rel="noopener">script at that address</a> is public - you can read it before you run it.</p>
+
+            <h2>The short version</h2>
+            <ul>
+                <li>It requires PowerShell 5.1 or newer and a 64-bit Windows 10 or 11 PC.</li>
+                <li>It asks Windows to elevate itself if you are not already an admin.</li>
+                <li>It downloads <code>Schooi's Multitool Setup.exe</code> from the official GitHub repo into a temporary folder.</li>
+                <li>It runs that setup silently and waits for it to finish.</li>
+                <li>It deletes the temporary folder whether the install worked or not.</li>
+            </ul>
+
+            <h2>Step by step</h2>
+
+            <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                    <h3>Checks the machine</h3>
+                    <p>First it checks the PowerShell version and that Windows is 64-bit. On a 32-bit system it prints a message and stops before downloading anything.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                    <h3>Gets admin rights</h3>
+                    <p>It checks whether you are an administrator. If you are not, it asks Windows to restart PowerShell with <code>Run as administrator</code> and <code>-ExecutionPolicy Bypass</code>. You see the normal Windows prompt and can decline. Because the command runs from memory and leaves no file behind, the elevated copy re-fetches the script from <code>smt.gleeze.com</code> and runs it again - even if you first used a mirror. If elevation fails, it stops and shows how to open an admin PowerShell yourself.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                    <h3>Makes a temp folder</h3>
+                    <p>It creates <code>%TEMP%\SMT</code>. That is the only folder the script itself writes to.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                    <h3>Downloads the setup</h3>
+                    <p>It fetches <code>Schooi's Multitool Setup.exe</code> from <code>github.com/SchooiCodes/smt</code> over TLS 1.2. Each try has a 30-second timeout, and it makes up to three attempts with a short pause between them. A file under 100 KB is rejected as incomplete.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">5</div>
+                <div>
+                    <h3>Runs the installer</h3>
+                    <p>It starts the downloaded exe with <code>/S /NOLAUNCH</code>, so it installs quietly and does not open the app at the end. It waits for the installer to exit and treats a non-zero exit code as a failure.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">6</div>
+                <div>
+                    <h3>Cleans up and reports</h3>
+                    <p>A <code>finally</code> block deletes <code>%TEMP%\SMT</code> even when a step fails. On success you get a done message. On failure the script prints the error and exits with code 1.</p>
+                </div>
+            </div>
+
+            <h2>What it does not do</h2>
+            <div class="fact-grid">
+                <div class="fact"><h3><i class="fas fa-shield-alt"></i> No antivirus changes</h3><p>The script does not add Defender exclusions or change security settings. Its header comment still mentions exclusions, but the published code contains none.</p></div>
+                <div class="fact"><h3><i class="fas fa-fingerprint"></i> No hash check</h3><p>It trusts the HTTPS download and does not check the file hash itself. Compare the hash on the <a href="./#install">install page</a> if you want that extra check.</p></div>
+                <div class="fact"><h3><i class="fas fa-hdd"></i> No system edits</h3><p>No registry changes, scheduled tasks, or startup entries are made by the script. The installer it launches installs the app; this page describes the wrapper.</p></div>
+                <div class="fact"><h3><i class="fas fa-satellite-dish"></i> No data sent home</h3><p>The script only contacts the script mirror and GitHub. It does not collect or upload your details. The app has its own behaviour - see the <a href="privacy.html">privacy policy</a>.</p></div>
+            </div>
+
+            <div class="callout">
+                <p><i class="fas fa-circle-info"></i> This describes the script as published on 5 December 2026. The version at <a href="https://smt.gleeze.com/" target="_blank" rel="noopener">smt.gleeze.com</a> is the one that runs, so read that if you want the exact current text.</p>
+            </div>
+
+            <h2>Read it yourself</h2>
+            <p>You do not have to take this page's word for it. Open the live script, or the project source, and compare.</p>
+            <ul class="source-list">
+                <li><a href="https://smt.gleeze.com/" target="_blank" rel="noopener"><i class="fas fa-file-code"></i> The script this command runs</a></li>
+                <li><a href="https://github.com/SchooiCodes/smt" target="_blank" rel="noopener"><i class="fab fa-github"></i> SMT source on GitHub</a></li>
+                <li><a href="./#install"><i class="fas fa-download"></i> Back to install and hash verification</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3><i class="fas fa-cube"></i> SMT</h3>
+                    <p>Schooi's Multitool - free, open-source toolkit for Windows 10 &amp; 11. 152 tools in one console.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="./#about">About</a>
+                    <a href="features/">Tools</a>
+                    <a href="./#install">Install</a>
+                    <a href="./#share">Share</a>
+                    <a href="./#contact">Contact</a>
+                    <a href="privacy.html">Privacy</a>
+                    <a href="terms.html">Terms</a>
+                    <a href="accessibility.html">Accessibility</a>
+                    <a href="license.html">License</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Schooi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const storeGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+        const dmt = document.getElementById('darkModeToggle'), b = document.body;
+        const st = storeGet('theme');
+        if (st === 'light') { b.classList.add('light-mode'); dmt.innerHTML = '<i class="fas fa-sun"></i>'; }
+        dmt.addEventListener('click', () => { const l = b.classList.toggle('light-mode'); dmt.innerHTML = l ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'; storeSet('theme', l ? 'light' : 'dark'); });
+        const hb = document.getElementById('hamburger'), nm = document.querySelector('.nav-menu');
+        function setMenu(open) { hb.classList.toggle('active', open); nm.classList.toggle('active', open); hb.setAttribute('aria-expanded', String(open)); }
+        hb.addEventListener('click', () => { setMenu(!nm.classList.contains('active')); });
+        hb.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMenu(!nm.classList.contains('active')); } });
+        document.querySelectorAll('.nav-menu a').forEach(l => l.addEventListener('click', () => { setMenu(false); }));
+        const ob = document.getElementById('offlineBanner'); function uo() { ob.hidden = navigator.onLine; } window.addEventListener('online', uo); window.addEventListener('offline', uo); uo();
+        window.addEventListener('error', (e) => { if (e.target && e.target !== window) return; console.error('[SMT error]', e.message); });
+    </script>
+</body>
+</html>
