@@ -239,15 +239,23 @@
         <div class="container">
             <div class="section-header">
                 <h2 class="section-title">Install in one command</h2>
-                <p class="section-subtitle">No setup wizard. Needs Windows 10 or 11 (64-bit), run as admin.</p>
+                <p class="section-subtitle">Or download the setup. Needs Windows 10 or 11 (64-bit), run as admin.</p>
             </div>
 
-            <div class="install-block recommended">
-                <span class="recommended-tag"><i class="fas fa-star"></i> Recommended</span>
-                <div class="install-label"><i class="fab fa-windows"></i> Run this in PowerShell as admin</div>
-                <div class="install-cmd"><code id="installCmd">irm "https://smt.gleeze.com/" | iex</code></div>
-                <button class="copy-btn" type="button"><i class="fas fa-copy"></i> Copy</button>
-                <p class="install-note"><i class="fas fa-shield-alt"></i> Windows may flag the download. <a href="install-script.html">See what this command does</a>, or check the <a href="https://github.com/SchooiCodes/smt" target="_blank" rel="noopener">source</a>.</p>
+            <div class="recommended-pair">
+                <div class="install-block recommended setup-block">
+                    <span class="recommended-tag"><i class="fas fa-star"></i> Recommended</span>
+                    <div class="install-label"><i class="fas fa-download"></i> Download and run the setup</div>
+                    <a href="https://github.com/SchooiCodes/smt/raw/refs/heads/main/Schooi's%20Multitool%20Setup.exe" class="btn btn-outline-sm btn-lg setup-download" target="_blank"><i class="fas fa-download"></i> Schooi's Multitool Setup.exe</a>
+                    <p class="install-note"><i class="fas fa-shield-alt"></i> Windows may flag the download. <a href="#verify">Why?</a></p>
+                </div>
+                <div class="install-divider" aria-hidden="true"><span>or</span></div>
+                <div class="install-block recommended nerds-block">
+                    <span class="recommended-tag nerds-tag"><i class="fas fa-terminal"></i> FOR NERDS</span>
+                    <div class="install-label"><i class="fab fa-windows"></i> Run this in PowerShell as admin</div>
+                    <div class="install-cmd"><code id="installCmd">irm "https://smt.gleeze.com/" | iex</code><button class="copy-btn copy-inline" type="button" aria-label="Copy command"><i class="fas fa-copy"></i></button></div>
+                    <p class="install-note"><i class="fas fa-circle-info"></i> <a href="install-script.html">See what this command does</a>, or check the <a href="https://github.com/SchooiCodes/smt" target="_blank" rel="noopener">source</a>.</p>
+                </div>
             </div>
 
             <div class="install-grid">
@@ -262,11 +270,6 @@
                     <span class="option-tag">Fallbacks - same installer</span>
                 </div>
                 <div class="install-option">
-                    <h3><i class="fas fa-download"></i> Setup file</h3>
-                    <p>Prefer a file? Download and run the setup.</p>
-                    <a href="https://github.com/SchooiCodes/smt/raw/refs/heads/main/Schooi's%20Multitool%20Setup.exe" class="btn btn-outline-sm" target="_blank"><i class="fas fa-download"></i> Schooi's Multitool Setup.exe</a>
-                </div>
-                <div class="install-option">
                     <h3><i class="fas fa-code-branch"></i> Source code</h3>
                     <p>Or clone the repo and run it yourself.</p>
                     <div class="install-cmd small"><code id="cloneCmd">git clone https://github.com/SchooiCodes/smt</code></div>
@@ -274,7 +277,7 @@
                     <a href="https://github.com/SchooiCodes/smt" class="btn btn-outline-sm" target="_blank" rel="noopener"><i class="fas fa-star"></i> Star on GitHub</a>
                 </div>
             </div>
-            <div class="install-block">
+            <div class="install-block" id="verify">
                 <div class="install-label"><i class="fas fa-shield-alt"></i> Verify before you run</div>
                 <p class="install-note" style="border:none;margin:0;padding:0 0 14px;">SMT isn't code-signed, so SmartScreen and Defender will warn on first run. That's expected - verify the download instead of allowing blindly. After downloading, run <code>Get-FileHash "Schooi's Multitool Setup.exe"</code> and compare the output with the live hash of the current release:</p>
                 <div class="install-cmd"><code id="setupHash">fetching live hash...</code></div>

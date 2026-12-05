@@ -1324,6 +1324,156 @@ section {
     padding: 3px 12px;
 }
 
+/* ===== Two recommended install paths, side by side ===== */
+.recommended-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+    align-items: stretch;
+    margin-top: 28px;
+}
+.recommended-pair .install-block {
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+.recommended-pair .recommended-tag { left: 30px; }
+.recommended-pair .install-cmd {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 18px 20px;
+    font-size: 1.05rem;
+}
+.recommended-pair .nerds-tag {
+    background: linear-gradient(135deg, #a3e635, #7dd3fc);
+    color: #0b1220;
+    box-shadow: 0 4px 14px rgba(163, 230, 53, 0.35);
+    text-transform: none;
+}
+.recommended-pair .nerds-block {
+    --nerds-accent: #84cc16;
+    --nerds-link: #7dd3fc;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.18), 0 20px 60px rgba(125, 211, 252, 0.22);
+    background: linear-gradient(135deg, rgba(163, 230, 53, 0.10), rgba(125, 211, 252, 0.16)), var(--card-bg);
+}
+body.light-mode .recommended-pair .nerds-block {
+    --nerds-accent: #4d7c0f;
+    --nerds-link: #0369a1;
+    box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.16), 0 14px 40px rgba(3, 105, 161, 0.12);
+}
+.recommended-pair .nerds-block .install-label i,
+.recommended-pair .nerds-block .install-note i { color: var(--nerds-accent); }
+.recommended-pair .nerds-block .install-cmd {
+    position: relative;
+    background: rgba(125, 211, 252, 0.12);
+    color: var(--nerds-accent);
+    font-size: 0.9rem;
+    overflow: hidden;
+    padding-right: 42px;
+    scrollbar-width: none;
+}
+.recommended-pair .nerds-block .install-cmd::-webkit-scrollbar { display: none; }
+.recommended-pair .nerds-block .install-cmd code { white-space: pre-wrap; word-break: break-word; }
+.recommended-pair .nerds-block .copy-btn.copy-inline {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    align-self: auto;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: inherit;
+    padding: 6px;
+    font-size: 0.95rem;
+    line-height: 1;
+    opacity: 0.7;
+}
+.recommended-pair .nerds-block .copy-btn.copy-inline:hover {
+    background: transparent;
+    opacity: 1;
+}
+.recommended-pair .nerds-block .install-note { border-top-color: rgba(125, 211, 252, 0.28); }
+.recommended-pair .nerds-block .install-note a { color: var(--nerds-link); }
+.recommended-pair .copy-btn { align-self: flex-start; }
+.recommended-pair .setup-download {
+    align-self: stretch;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+.recommended-pair .setup-block {
+    --setup-accent: #818cf8;
+    --setup-link: #a5b4fc;
+    border-color: #a855f7;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18), 0 20px 60px rgba(168, 85, 247, 0.22);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.10), rgba(168, 85, 247, 0.16)), var(--card-bg);
+}
+body.light-mode .recommended-pair .setup-block {
+    --setup-accent: #4f46e5;
+    --setup-link: #6d28d9;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16), 0 14px 40px rgba(109, 40, 217, 0.12);
+}
+.recommended-pair .setup-block .install-label i,
+.recommended-pair .setup-block .install-note i { color: var(--setup-accent); }
+.recommended-pair .setup-block .install-note { border-top-color: rgba(168, 85, 247, 0.28); }
+.recommended-pair .setup-block .install-note a { color: var(--setup-link); }
+.recommended-pair .setup-block .setup-download {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    border-color: transparent;
+    color: #ffffff;
+}
+.recommended-pair .setup-block .setup-download:hover {
+    background: linear-gradient(135deg, #818cf8, #c084fc);
+    color: #ffffff;
+}
+.recommended-pair .install-note { flex-basis: auto; margin-top: auto; }
+#verify { scroll-margin-top: 90px; }
+.install-divider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.install-divider::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    bottom: 26px;
+    left: 50%;
+    width: 1px;
+    background: var(--card-border);
+}
+.install-divider span {
+    position: relative;
+    z-index: 1;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 4px 8px;
+}
+@media (max-width: 768px) {
+    .recommended-pair { grid-template-columns: 1fr; gap: 24px; }
+    .recommended-pair .install-block { padding: 22px 18px; }
+    .install-divider { height: 1px; }
+    .install-divider::before {
+        top: 50%;
+        bottom: auto;
+        left: 0;
+        right: 0;
+        width: auto;
+        height: 1px;
+        transform: translateY(-50%);
+    }
+}
+@media (max-width: 380px) {
+    .recommended-pair .install-block { padding: 20px 14px; }
+}
+
 /* ===== Revamp: terminal hero / bento boot / TOOL tags ===== */
 .hero-inner {
     position: relative;
