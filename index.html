@@ -34,15 +34,15 @@
     <meta name="twitter:description" content="Free open-source Windows multitool &amp; toolkit for Windows 10/11. 152 Windows tools in one console. Download SMT v2.3.">
     <meta name="twitter:image" content="https://smt.xubi.org/images/SMT.png">
     <meta name="twitter:creator" content="@SchooiYT">
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
@@ -124,7 +124,6 @@
                 <img src="images/smt.ico" alt="Schooi's Multitool SMT Windows multitool logo" class="nav-logo-img">
             </a>
             <ul class="nav-menu" id="navMenu">
-                <li><a href="#about">About</a></li>
                 <li><a href="features/">Tools</a></li>
                 <li><a href="#install" class="nav-install">Install</a></li>
                 <li><a href="#share">Share</a></li>
@@ -154,9 +153,24 @@
             <div class="shape shape-1"></div>
             <div class="shape shape-2"></div>
             <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
         </div>
         <div class="hero-inner">
-            
+
+            <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="Schooi's Multitool screenshots">
+                <div class="hero-carousel-viewport">
+                    <img class="hero-shot" id="heroShot" src="images/SMT_about.png" alt="Schooi's Multitool main menu" decoding="async">
+                </div>
+                <div class="hero-carousel-controls">
+                    <button class="hero-carousel-btn prev" type="button" id="carouselPrev" aria-label="Previous screenshot"><i class="fas fa-chevron-left"></i></button>
+                    <button class="hero-carousel-btn next" type="button" id="carouselNext" aria-label="Next screenshot"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="hero-carousel-dots" id="carouselDots" aria-label="Choose screenshot"></div>
+            </div>
+
+            <div class="hero-copy">
+
             <h1 class="hero-title">
                 Schooi's
                 <span class="gradient-text">Multitool</span>
@@ -188,51 +202,12 @@
                 <!-- </div> -->
             <!-- </div> -->
 
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-number" id="statTools">150</span>
-                    <span class="stat-label">Tools</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number" id="statVersion">2.3</span>
-                    <span class="stat-label">Version</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">10 &amp; 11</span>
-                    <span class="stat-label">Windows</span>
-                </div>
-            </div>
-            <div class="hero-cta">
-                <a href="#install" class="btn btn-primary btn-lg"><i class="fas fa-download"></i> Install now</a>
-                <a href="features/" class="btn btn-outline-sm btn-lg"><i class="fas fa-list"></i> Browse tools</a>
-                <a href="https://github.com/SchooiCodes/smt" class="btn btn-outline-sm btn-lg" target="_blank"><i class="fas fa-star"></i> Star on GitHub</a>
+
+
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="about-content about-stacked">
-                <div class="about-text">
-                    <h3>One console, <span class="gradient-text" id="aboutCount">150 tools</span></h3>
-                    <p>
-                        SMT started as a personal project made to organize my batchfile creations, but grew into a full toolkit:
-                        network checks, system repair, app installs, and tweaks - all in one menu.
-                    </p>
-                </div>
-                <div class="about-image">
-                    <div class="image-wrapper">
-                        <button type="button" class="shot-open" id="shotOpen" aria-label="Expand screenshot">
-                            <img src="images/SMT_about.png" alt="Schooi's Multitool SMT Windows multitool console menu v2.3 - 150 Windows tools overview" class="about-img" loading="lazy" decoding="async" width="1919" height="1040">
-                        </button>
-                        <div class="image-glow"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-	
 
     <!-- Install Section -->
     <section id="install" class="downloads-section">
@@ -262,8 +237,7 @@
                 <div class="install-option">
                     <h3><i class="fas fa-code-branch"></i> Source code</h3>
                     <p>Or clone the repo and run it yourself.</p>
-                    <div class="install-cmd small"><code id="cloneCmd">git clone https://github.com/SchooiCodes/smt</code></div>
-                    <button class="copy-btn small" type="button"><i class="fas fa-copy"></i></button>
+                    <div class="install-cmd small"><code id="cloneCmd">git clone https://github.com/SchooiCodes/smt</code><button class="copy-btn copy-inline" type="button" aria-label="Copy command"><i class="fas fa-copy"></i></button></div>
                     <a href="https://github.com/SchooiCodes/smt" class="btn btn-outline-sm" target="_blank" rel="noopener"><i class="fas fa-star"></i> Star on GitHub</a>
                 </div>
                 <div class="install-option">
@@ -283,8 +257,7 @@
                     <summary><i class="fas fa-shield-alt"></i> Verify before you run <span class="summary-hint">optional</span></summary>
                     <div class="verify-body">
                         <p class="install-note" style="border:none;margin:0;padding:0 0 14px;">After downloading, run <code>Get-FileHash "Schooi's Multitool Setup.exe"</code> and compare the output with the live hash of the current release:</p>
-                        <div class="install-cmd"><code id="setupHash">fetching live hash...</code></div>
-                        <button class="copy-btn" id="hashCopyBtn" type="button" disabled><i class="fas fa-copy"></i> Copy hash</button>
+                        <div class="install-cmd"><code id="setupHash">fetching live hash...</code><button class="copy-btn copy-inline" id="hashCopyBtn" type="button" disabled aria-label="Copy hash"><i class="fas fa-copy"></i></button></div>
                         <p class="install-note" style="margin-bottom:0;">Also scanned on <a id="vtLink" href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a> (link points at this exact hash once loaded). First run: <strong>1.</strong> open PowerShell as admin and paste the command above. <strong>2.</strong> when flagged, verify the hash, then allow. <strong>3.</strong> pick a number in the console menu.</p>
                     </div>
                 </details>
@@ -421,7 +394,7 @@
                     <p id="footerTag">Schooi's Multitool (SMT) - free, open-source toolkit for Windows 10 &amp; 11. 150 tools in one console.</p>
                 </div>
                 <div class="footer-links">
-                    <a href="#about">About</a>
+
                     <a href="features/">Tools</a>
                     <a href="#install">Install</a>
                     <a href="#share">Share</a>
@@ -440,10 +413,10 @@
         </div>
     </footer>
 
-    <!-- Screenshot lightbox -->
-    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded screenshot">
-        <img src="images/SMT_about.png" alt="">
-        <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+
+    <div class="hero-lightbox" id="heroLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot">
+        <img id="heroLightboxImg" src="" alt="">
+        <button class="hero-lightbox-close" type="button" id="heroLightboxClose" aria-label="Close">&times;</button>
     </div>
 
     <!-- Scripts -->
@@ -551,9 +524,7 @@
             const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             const sub = (id, re, v) => { const el = document.getElementById(id); if (el) el.textContent = el.textContent.replace(re, v); };
             set('heroCount', n);
-            set('statTools', n);
             set('bootCount', n);
-            set('aboutCount', n + ' tools');
             sub('heroTagline', /\d+ CLI tools/, n + ' CLI tools');
             sub('footerTag', /\d+ tools in one console/, n + ' tools in one console');
             if (browseAll) browseAll.textContent = 'browse all ' + n + ' \u2192';
@@ -566,7 +537,6 @@
             const v = window.SMT_VERSION || '2.3';
             const setV = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
             setV('fetchVersion', 'v' + v);
-            setV('statVersion', v);
         })();
 
         // Live data helpers: try each mirror in order, warn and move on on failure.
@@ -892,12 +862,17 @@
             btn.addEventListener('click', function() {
                 var cmd = btn.getAttribute('data-cmd');
                 if (!cmd) return;
-                navigator.clipboard.writeText(cmd).then(function() {
-                    var orig = btn.innerHTML;
+                if (btn.dataset.copying) return;
+                var orig = btn.innerHTML;
+                var done = function() {
+                    btn.dataset.copying = '1';
                     btn.classList.add('copied');
                     btn.innerHTML = '<code>Copied to clipboard</code><i class="fas fa-check"></i>';
-                    setTimeout(function() { btn.innerHTML = orig; btn.classList.remove('copied'); }, 1500);
-                });
+                    setTimeout(function() { btn.innerHTML = orig; btn.classList.remove('copied'); delete btn.dataset.copying; }, 1500);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(cmd).then(done).catch(function() { if (legacyCopy(cmd)) done(); });
+                } else if (legacyCopy(cmd)) { done(); }
             });
         });
         // Share section: per-app tiles open the installed NATIVE app first
@@ -931,29 +906,70 @@
                 });
             });
         })();
-        // Screenshot lightbox: expand the About screenshot.
-        (function lightbox() {
-            const openBtn = document.getElementById('shotOpen');
-            const box = document.getElementById('lightbox');
-            if (!openBtn || !box) return;
-            const closeBtn = box.querySelector('.lightbox-close');
-            let lastFocus = null;
-            function open() {
-                lastFocus = document.activeElement;
-                box.hidden = false;
+
+        // Hero screenshot carousel: inline controls + auto-advance every 5s.
+        (function heroCarousel() {
+            const shot = document.getElementById('heroShot');
+            const carousel = document.getElementById('heroCarousel');
+            if (!shot || !carousel) return;
+            const images = [
+                'images/SMT_about.png',
+                'images/screenshots/cmd_E0FELXe2PM.png',
+                'images/screenshots/cmd_ejXoIuMgnb.png',
+                'images/screenshots/cmd_FfJ08McL6j.png',
+                'images/screenshots/cmd_nU6RdQm04D.png',
+                'images/screenshots/cmd_oycDxqHJ2F.png'
+            ];
+            const dotsWrap = document.getElementById('carouselDots');
+            const prev = document.getElementById('carouselPrev');
+            const next = document.getElementById('carouselNext');
+            const n = images.length;
+            let active = 0;
+            let timer = null;
+            const dots = images.map(function (_, i) {
+                const d = document.createElement('button');
+                d.type = 'button';
+                d.setAttribute('aria-label', 'Go to screenshot ' + (i + 1));
+                d.addEventListener('click', function () { active = i; render(); restart(); });
+                if (dotsWrap) dotsWrap.appendChild(d);
+                return d;
+            });
+            function render() {
+                shot.src = images[active];
+                shot.alt = active === 0 ? "Schooi's Multitool main menu" : "Schooi's Multitool screenshot";
+                dots.forEach(function (d, i) { d.classList.toggle('is-active', i === active); });
+            }
+            function restart() { if (timer) clearInterval(timer); timer = setInterval(advance, 5000); }
+            function advance() { active = (active + 1) % n; render(); }
+            if (prev) prev.addEventListener('click', function () { active = (active - 1 + n) % n; render(); restart(); });
+            if (next) next.addEventListener('click', function () { active = (active + 1) % n; render(); restart(); });
+            render();
+            restart();
+            shot.style.cursor = "zoom-in";
+            const lightbox = document.getElementById('heroLightbox');
+            const lightboxImg = document.getElementById('heroLightboxImg');
+            const lightboxClose = document.getElementById('heroLightboxClose');
+            function openLightbox() {
+                if (!lightbox || !lightboxImg) return;
+                lightboxImg.src = shot.src;
+                lightbox.hidden = false;
                 document.body.style.overflow = 'hidden';
-                if (closeBtn) closeBtn.focus();
+                if (lightboxClose) lightboxClose.focus();
             }
-            function close() {
-                box.hidden = true;
+            function closeLightbox() {
+                if (!lightbox) return;
+                lightbox.hidden = true;
+                lightboxImg.src = '';
                 document.body.style.overflow = '';
-                if (lastFocus && lastFocus.focus) lastFocus.focus();
+                shot.focus();
             }
-            openBtn.addEventListener('click', open);
-            if (closeBtn) closeBtn.addEventListener('click', close);
-            box.addEventListener('click', e => { if (e.target === box) close(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+            shot.addEventListener('click', openLightbox);
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightbox) lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox(); });
         })();
+
+
     </script>
 </body>
 </html>
