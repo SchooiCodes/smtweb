@@ -45,6 +45,10 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Hero screenshot is the LCP element; fetch it early. -->
+    <link rel="preload" as="image" href="images/screenshots/cmd_FfJ08McL6j.png" fetchpriority="high">
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -158,56 +162,37 @@
         </div>
         <div class="hero-inner">
 
-            <div class="hero-carousel" id="heroCarousel" aria-roledescription="carousel" aria-label="Schooi's Multitool screenshots">
+            <div class="hero-carousel" id="heroCarousel" role="region" aria-roledescription="carousel" aria-label="Schooi's Multitool screenshots">
                 <div class="hero-carousel-viewport">
-                    <img class="hero-shot" id="heroShot" src="images/SMT_about.png" alt="Schooi's Multitool main menu" decoding="async">
+                    <button class="hero-shot-btn" id="heroShotBtn" type="button" aria-label="Open screenshot larger" aria-haspopup="dialog">
+                        <img class="hero-shot" id="heroShot" src="images/screenshots/cmd_FfJ08McL6j.png" width="979" height="512" alt="Schooi's Multitool tools menu listing apps, networking, fixes and utilities" decoding="async" fetchpriority="high">
+                    </button>
                 </div>
                 <div class="hero-carousel-controls">
-                    <button class="hero-carousel-btn prev" type="button" id="carouselPrev" aria-label="Previous screenshot"><i class="fas fa-chevron-left"></i></button>
-                    <button class="hero-carousel-btn next" type="button" id="carouselNext" aria-label="Next screenshot"><i class="fas fa-chevron-right"></i></button>
+                    <button class="hero-carousel-btn prev" type="button" id="carouselPrev" aria-label="Previous screenshot" aria-controls="heroShot"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                    <button class="hero-carousel-btn next" type="button" id="carouselNext" aria-label="Next screenshot" aria-controls="heroShot"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
                 </div>
-                <div class="hero-carousel-dots" id="carouselDots" aria-label="Choose screenshot"></div>
+                <div class="hero-carousel-dots" id="carouselDots" role="group" aria-label="Choose screenshot"></div>
             </div>
 
             <div class="hero-copy">
 
             <h1 class="hero-title">
-                Schooi's Multitool
+                Schooi's <span class="gradient-text">Multitool</span>
             </h1>
             <p class="hero-tagline" id="heroTagline">
-                Free, open-source Windows multitool. 150 CLI tools in one console - networking, tweaks, apps, games &amp; more.
+                Free, open-source Windows multitool. 150 tools in one console — networking, tweaks, apps, games and more.
             </p>
 
             <div class="hero-actions">
-                <a href="#install" class="hero-icon-btn hero-icon-btn--primary" aria-label="Install"><i class="fas fa-download"></i></a>
-                <a href="features/" class="hero-icon-btn" aria-label="Tools"><i class="fas fa-screwdriver-wrench"></i></a>
-                <a href="https://github.com/SchooiCodes/smt" class="hero-icon-btn hero-star" target="_blank" rel="noopener" aria-label="Star on GitHub"><i class="far fa-star star-outline"></i><i class="fas fa-star star-fill"></i></a>
+                <a href="#install" class="btn btn-primary hero-cta-primary">
+                    <i class="fas fa-download" aria-hidden="true"></i> Install
+                </a>
+                <a href="features/" class="hero-cta-secondary">
+                    Browse the tools <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a href="https://github.com/SchooiCodes/smt" class="hero-icon-btn hero-star" target="_blank" rel="noopener" aria-label="Star on GitHub" title="Star on GitHub"><i class="far fa-star star-outline" aria-hidden="true"></i><i class="fas fa-star star-fill" aria-hidden="true"></i></a>
             </div>
-
-            <!-- <div class="terminal" aria-hidden="false"> -->
-                <!-- <div class="terminal-bar"> -->
-                    <!-- <span class="dot red"></span> -->
-                    <!-- <span class="dot yellow"></span> -->
-                    <!-- <span class="dot green"></span> -->
-                    <!-- <span class="terminal-title">smt - PowerShell (Admin)</span> -->
-                <!-- </div> -->
-                <!-- <div class="terminal-body"> -->
-                    <!-- <div class="term-line"><span class="ok">PS C:\&gt;</span> irm "https://smt.gleeze.com/" | iex</div> -->
-                    <!-- <div class="term-line dim">&gt; Fetching Schooi's Multitool <span id="fetchVersion">v2.3</span> ...</div> -->
-                    <!-- <div class="term-line dim">&gt; <span class="ok"><span id="bootCount">150</span> modules loaded.</span> Ready.</div> -->
-                    <!-- <div class="term-search"> -->
-                        <!-- <span class="prompt">PS C:\&gt; smt --find</span> -->
-                        <!-- <input id="heroSearch" class="term-input" type="text" placeholder="type a tool..." aria-label="Search all 150 tools" autocomplete="off"> -->
-                    <!-- </div> -->
-                    <!-- <div class="term-count"> -->
-                        <!-- <span><span id="heroCount">150</span> <span id="heroCountLabel">tools</span></span> -->
-                        <!-- <a href="features/" id="browseAll">browse all 150 &rarr;</a> -->
-                    <!-- </div> -->
-                    <!-- <div class="term-results" id="heroResults" hidden aria-live="polite"></div> -->
-                <!-- </div> -->
-            <!-- </div> -->
-
-
 
             </div>
         </div>
@@ -913,26 +898,28 @@
             });
         })();
 
-        // Hero screenshot carousel: inline controls + auto-advance every 5s.
+        // Hero screenshot carousel: arrow + dot controls, pausable auto-advance.
         (function heroCarousel() {
             const shot = document.getElementById('heroShot');
             const carousel = document.getElementById('heroCarousel');
+            const shotBtn = document.getElementById('heroShotBtn');
             if (!shot || !carousel) return;
-            const images = [
-                'images/SMT_about.png',
-                'images/screenshots/cmd_E0FELXe2PM.png',
-                'images/screenshots/cmd_ejXoIuMgnb.png',
-                'images/screenshots/cmd_FfJ08McL6j.png',
-                'images/screenshots/cmd_nU6RdQm04D.png',
-                'images/screenshots/cmd_oycDxqHJ2F.png'
+            const slides = [
+                { src: 'images/screenshots/cmd_FfJ08McL6j.png', alt: "Schooi's Multitool tools menu listing apps, networking, fixes and utilities" },
+                { src: 'images/screenshots/cmd_nU6RdQm04D.png', alt: 'System Administration menu with user, USB and cleanup tools' },
+                { src: 'images/screenshots/cmd_oycDxqHJ2F.png', alt: 'Apps category menu' },
+                { src: 'images/screenshots/cmd_ejXoIuMgnb.png', alt: 'Info screen showing Windows version, install path and update status' },
+                { src: 'images/screenshots/cmd_E0FELXe2PM.png', alt: 'Settings menu with terminal and disclaimer options' }
             ];
             const dotsWrap = document.getElementById('carouselDots');
             const prev = document.getElementById('carouselPrev');
             const next = document.getElementById('carouselNext');
-            const n = images.length;
+            const n = slides.length;
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let active = 0;
             let timer = null;
-            const dots = images.map(function (_, i) {
+            let playing = !reduceMotion;
+            const dots = slides.map(function (_, i) {
                 const d = document.createElement('button');
                 d.type = 'button';
                 d.setAttribute('aria-label', 'Go to screenshot ' + (i + 1));
@@ -942,27 +929,51 @@
             });
             function render() {
                 shot.classList.add('is-switching');
-                var src = images[active];
-                var alt = active === 0 ? "Schooi's Multitool main menu" : "Schooi's Multitool screenshot";
+                var slide = slides[active];
+                var finish = function () { shot.classList.remove('is-switching'); };
                 setTimeout(function () {
-                    shot.src = src;
-                    shot.alt = alt;
-                    shot.classList.remove('is-switching');
+                    shot.src = slide.src;
+                    shot.alt = slide.alt;
+                    if (shot.complete) finish();
+                    else shot.addEventListener('load', finish, { once: true });
                 }, 180);
-                dots.forEach(function (d, i) { d.classList.toggle('is-active', i === active); });
+                setTimeout(finish, 800);
+                paint();
             }
-            function restart() { if (timer) clearInterval(timer); timer = setInterval(advance, 5000); }
+            function paint() {
+                dots.forEach(function (d, i) {
+                    d.classList.toggle('is-active', i === active);
+                    if (i === active) d.setAttribute('aria-current', 'true');
+                    else d.removeAttribute('aria-current');
+                });
+            }
+            function stop() { if (timer) { clearInterval(timer); timer = null; } }
+            function start() { stop(); if (playing) timer = setInterval(advance, 5000); }
+            function restart() {
+                // Stay paused while the visitor is hovering or focused inside the carousel.
+                if (carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
+                start();
+            }
             function advance() { active = (active + 1) % n; render(); }
             if (prev) prev.addEventListener('click', function () { active = (active - 1 + n) % n; render(); restart(); });
             if (next) next.addEventListener('click', function () { active = (active + 1) % n; render(); restart(); });
-            render();
-            restart();
-            shot.style.cursor = "zoom-in";
+            carousel.addEventListener('pointerenter', stop);
+            carousel.addEventListener('pointerleave', function () { if (playing) start(); });
+            carousel.addEventListener('focusin', stop);
+            carousel.addEventListener('focusout', function (e) {
+                if (e.relatedTarget && carousel.contains(e.relatedTarget)) return;
+                if (playing) start();
+            });
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) stop();
+                else if (playing) start();
+            });
             const lightbox = document.getElementById('heroLightbox');
             const lightboxImg = document.getElementById('heroLightboxImg');
             const lightboxClose = document.getElementById('heroLightboxClose');
             function openLightbox() {
                 if (!lightbox || !lightboxImg) return;
+                stop();
                 lightboxImg.src = shot.src;
                 lightbox.hidden = false;
                 document.body.style.overflow = 'hidden';
@@ -973,12 +984,27 @@
                 lightbox.hidden = true;
                 lightboxImg.src = '';
                 document.body.style.overflow = '';
-                shot.focus();
+                if (shotBtn) shotBtn.focus();
+                if (playing && !carousel.contains(document.activeElement)) start();
             }
-            shot.addEventListener('click', openLightbox);
+            if (shotBtn) shotBtn.addEventListener('click', openLightbox);
             if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
             if (lightbox) lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox(); });
+            document.addEventListener('keydown', function (e) {
+                if (!lightbox || lightbox.hidden) return;
+                if (e.key === 'Escape') { closeLightbox(); return; }
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    if (lightboxClose) lightboxClose.focus();
+                }
+            });
+            // Warm the other slides after load so switching never flashes blank.
+            window.addEventListener('load', function () {
+                slides.slice(1).forEach(function (s) { const img = new Image(); img.src = s.src; });
+            });
+            // The markup already renders the default image: paint its dot, don't fade it in.
+            paint();
+            start();
         })();
 
 

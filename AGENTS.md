@@ -4,10 +4,10 @@ Static site for Schooi's Multitool (SMT). No build step, no framework. Edit file
 
 ## Layout
 
-- `index.html` - homepage (hero terminal with live tool search, install, about, contact, footer).
+- `index.html` - homepage (hero screenshot carousel, install, about, contact, footer).
 - `features/index.html` - the tools catalog. Renders cards from an inline `tools` JS array. Has search + category filter tabs.
 - `guide/index.html` - the field guide (launch flags, secret commands, tips). Renders from the inline `GUIDE` array; verify entries against `../smt/SchooiMultitool.bat` (`%1` flag parsing, `%choice%` secrets).
-- `tools-search.js` - search index for the homepage hero (`window.SMT_TOOLS`, `{ n, t }` entries). Loaded by `index.html`.
+- `tools-search.js` - tool index (`window.SMT_TOOLS`, `{ n, t }` entries). Loaded by `index.html` for the hero tool count only; the old hero search box was removed.
 - `styles.css` - all shared styles, dark/light themes via CSS vars (`body.light-mode`).
 - `privacy.html`, `terms.html`, `accessibility.html`, `license.html`, `404.html`, `error.html` - standalone pages with duplicated nav/footer (no templating; update each file).
 - `get/` was removed (Sep 2026). The installer payload no longer lives in this repo - the `irm` mirror domains need repointing wherever they are managed. Do not recreate it here.
@@ -45,13 +45,13 @@ The sibling checkout `../smt` is the authority. Never invent a tool.
 
 Visible counts update themselves from the data - do NOT hardcode new numbers into page body copy:
 
-- `index.html`: `applyToolCount(TOTAL)` fills `heroCount`, `statTools`, `bootCount`, `aboutCount`, `heroTagline`, `footerTag`, `browseAll`, and the search `aria-label` from `tools-search.js` length. Static numbers in the HTML are no-JS fallbacks only. If you add a hook, guard with `if (el)` / `if (!n) return` like the existing code.
+- `index.html`: `applyToolCount(TOTAL)` swaps the live count into `heroTagline` and `footerTag` from the `tools-search.js` length. Static numbers in the HTML are no-JS fallbacks only. If you add a hook, guard with `if (el)` / `if (!n) return` like the existing code.
 - `features/index.html`: the IIFE after `renderTools(tools)` fills `toolsTitle`, `allTab`, and `footerTag` from `tools.length`.
 - Still MANUAL (update by hand on releases): `<title>`, meta/og/twitter tags, JSON-LD blocks, and the legal-page footer brand lines (`privacy.html`, `terms.html`, `accessibility.html`, `license.html`). Crawlers read these without running JS.
 - Both JS arrays must have exactly N entries. Verify with:
-  `Get-Content tools-search.js | Select-String '\{ n:' | Measure-Object`
-  `Get-Content features\index.html | Select-String '\{ name:' | Measure-Object`
-  (Note: backtick-quoted names like `` `"Some Settings Managed" Fixer` `` won't match the second pattern - count those by hand.)
+  `(Get-Content tools-search.js | Select-String '"n":').Count`
+  `(Get-Content features\index.html | Select-String '"cat":').Count`
+  (The second counts only tool entries - `"name":` also appears in the page's JSON-LD, so it overcounts.)
 
 ## Tech constraints
 
