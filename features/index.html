@@ -273,7 +273,9 @@
         .tool-card[data-category="school"]   { --cat: var(--cat-school); }
         .tool-card[data-category="advanced"] { --cat: var(--cat-advanced); }
 
-        .card-top { display: flex; align-items: center; gap: 9px; margin-bottom: 13px; }
+        .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+        .tool-card .card-top h4 { margin: 0; min-width: 0; flex: 1 1 auto; }
+        .card-top .card-badge { margin-left: auto; }
         .tool-icon {
             width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
             display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
@@ -429,7 +431,6 @@
     <!-- Catalog header -->
     <section class="features-hero" id="main" tabindex="-1">
         <div class="container">
-            <p class="hero-kicker">SMT / Tool catalog</p>
             <h1 id="toolsTitle">All <span class="gradient-text" id="toolsCountNum">150</span> tools</h1>
             <p class="hero-sub">
                 Every utility in the toolkit, organized by what it does.
@@ -2328,9 +2329,9 @@
                     <article class="tool-card${t.danger ? ' is-dangerous' : ''}${t.tos ? ' is-tos' : ''}" id="tool-${id}" data-category="${esc(t.cat)}">
                         <div class="card-top">
                             <span class="tool-icon" aria-hidden="true"><i class="${iconPrefix(t.icon)} ${esc(t.icon)}"></i></span>
+                            <h4>${esc(t.name)}</h4>
                             ${badge}
                         </div>
-                        <h4>${esc(t.name)}</h4>
                         <p class="tool-desc">${esc(t.desc)}</p>
                         <div class="card-meta">
                             <span class="meta-chip">${esc(t.added)}</span>
