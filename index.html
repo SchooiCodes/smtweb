@@ -47,7 +47,7 @@
     <link rel="stylesheet" href="styles.css">
 
     <!-- Hero screenshot is the LCP element; fetch it early. -->
-    <link rel="preload" as="image" href="images/screenshots/cmd_FfJ08McL6j.png" fetchpriority="high">
+    <link rel="preload" as="image" href="images/SMT_about.png" fetchpriority="high">
 
     <script type="application/ld+json">
     {
@@ -165,7 +165,7 @@
             <div class="hero-carousel" id="heroCarousel" role="region" aria-roledescription="carousel" aria-label="Schooi's Multitool screenshots">
                 <div class="hero-carousel-viewport">
                     <button class="hero-shot-btn" id="heroShotBtn" type="button" aria-label="Open screenshot larger" aria-haspopup="dialog">
-                        <img class="hero-shot" id="heroShot" src="images/screenshots/cmd_FfJ08McL6j.png" width="979" height="512" alt="Schooi's Multitool tools menu listing apps, networking, fixes and utilities" decoding="async" fetchpriority="high">
+                        <img class="hero-shot" id="heroShot" src="images/SMT_about.png" width="1919" height="1040" alt="Schooi's Multitool about screen in a console window" decoding="async" fetchpriority="high">
                     </button>
                 </div>
                 <div class="hero-carousel-controls">
@@ -905,6 +905,7 @@
             const shotBtn = document.getElementById('heroShotBtn');
             if (!shot || !carousel) return;
             const slides = [
+                { src: 'images/SMT_about.png', alt: "Schooi's Multitool about screen in a console window" },
                 { src: 'images/screenshots/cmd_FfJ08McL6j.png', alt: "Schooi's Multitool tools menu listing apps, networking, fixes and utilities" },
                 { src: 'images/screenshots/cmd_nU6RdQm04D.png', alt: 'System Administration menu with user, USB and cleanup tools' },
                 { src: 'images/screenshots/cmd_oycDxqHJ2F.png', alt: 'Apps category menu' },
