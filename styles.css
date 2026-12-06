@@ -2152,3 +2152,28 @@ body .notfound h1, body .errorpage h1 { font-size: clamp(1.5rem, 6vw, 2rem); tex
     .cl-body-wrap { padding-left: 24px; }
     .cl-detail { padding-left: 24px; }
 }
+
+
+/* ===== Tools catalog: category hues + popover surface ===== */
+:root {
+    --cat-network: #38bdf8;
+    --cat-system: #6366f1;
+    --cat-windows: #a855f7;
+    --cat-security: #34d399;
+    --cat-apps: #f59e0b;
+    --cat-dev: #f43f5e;
+    --cat-school: #0ea5e9;
+    --cat-advanced: #8b5cf6;
+    --popover-bg: #16162a;
+}
+body.light-mode {
+    --cat-network: #0284c7;
+    --cat-system: #4f46e5;
+    --cat-windows: #7e22ce;
+    --cat-security: #059669;
+    --cat-apps: #b45309;
+    --cat-dev: #be123c;
+    --cat-school: #0369a1;
+    --cat-advanced: #6d28d9;
+    --popover-bg: #ffffff;
+}
