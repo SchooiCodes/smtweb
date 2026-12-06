@@ -1364,7 +1364,7 @@ section {
 /* ===== Two recommended install paths, side by side ===== */
 .recommended-pair {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
     margin-top: 28px;
 }
@@ -1468,44 +1468,9 @@ body.light-mode .recommended-pair .setup-block {
 }
 .recommended-pair .install-note { flex-basis: auto; margin-top: auto; }
 #verify { scroll-margin-top: 90px; }
-.install-divider {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.install-divider::before {
-    content: "";
-    position: absolute;
-    top: 26px;
-    bottom: 26px;
-    left: 50%;
-    width: 1px;
-    background: var(--card-border);
-}
-.install-divider span {
-    position: relative;
-    z-index: 1;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    padding: 4px 8px;
-}
 @media (max-width: 768px) {
     .recommended-pair { grid-template-columns: 1fr; gap: 24px; }
     .recommended-pair .install-block { padding: 22px 18px; }
-    .install-divider { height: 1px; }
-    .install-divider::before {
-        top: 50%;
-        bottom: auto;
-        left: 0;
-        right: 0;
-        width: auto;
-        height: 1px;
-        transform: translateY(-50%);
-    }
 }
 @media (max-width: 380px) {
     .recommended-pair .install-block { padding: 20px 14px; }
