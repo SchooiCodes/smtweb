@@ -1366,6 +1366,7 @@ section {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
+    gap: 24px;
     margin-top: 28px;
 }
 .recommended-pair .install-block {
@@ -1553,7 +1554,31 @@ body.light-mode .recommended-pair .setup-block {
 .hero-copy { min-width: 0; }
 .hero-copy .hero-cta { justify-content: flex-start; }
 .hero-copy .hero-title { margin-bottom: 16px; font-size: clamp(2.8rem, 6vw, 4.8rem); }
-.hero-copy .hero-tagline { margin-bottom: 30px; max-width: 46ch; font-size: 1.25rem; }
+.hero-copy .hero-tagline { margin-bottom: 22px; max-width: 46ch; font-size: 1.25rem; }
+
+/* Hero: 3 icon-only rounded-square buttons below the text */
+.hero-actions { display: flex; gap: 14px; justify-content: flex-start; flex-wrap: nowrap; margin-bottom: 8px; }
+.hero-icon-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    text-decoration: none;
+    border: 1px solid var(--card-border);
+    background: transparent;
+    color: var(--text-primary);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.hero-icon-btn:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+.hero-icon-btn--primary { background: var(--grad); border-color: transparent; color: #ffffff; }
+.hero-icon-btn--primary:hover { background: var(--grad); filter: brightness(1.08); }
+.hero-star { color: #f5c518; }
+.hero-star .star-fill { display: none; }
+.hero-star:hover .star-outline { display: none; }
+.hero-star:hover .star-fill { display: inline; }
 .hero-copy .hero-cta { margin-top: 6px; gap: 14px; }
 .hero-copy .hero-cta { flex-wrap: nowrap; }
 .hero-copy .hero-cta .btn { white-space: nowrap; }
@@ -1568,7 +1593,9 @@ body.light-mode .recommended-pair .setup-block {
     background: var(--card-bg);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     cursor: zoom-in;
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
+.hero-shot.is-switching { opacity: 0; transform: scale(0.985); }
 .hero-lightbox {
     position: fixed;
     inset: 0;
