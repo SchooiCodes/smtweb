@@ -612,14 +612,33 @@
             Promise.all([fileReq, commitsReq, verReq]).then(([t, commits, verText]) => {
                 const seen = new Set();
                 const items = [];
-                const updateVer = (verText || '').trim();
-                // The notes file is written commit-message style: each
-                // blank-line-separated block is one release, first line is
-                // the title, the rest are detail lines. Keep that shape.
-                t.split(/\r?\n\s*\r?\n/).map(b => b.split(/\r?\n/).map(s => s.trim()).filter(Boolean)).filter(b => b.length).slice(0, 8).forEach(lines => {
-                    seen.add(lines.join(' ').toLowerCase());
-                    items.push({ title: lines[0], body: lines.slice(1) });
-                });
+                // SMT versions look like date@time (11/12/2026@01:39) since
+                // the updatelog revamp. Show the stamp without the raw "@".
+                const formatUpdateVer = raw => {
+                    const m = raw.match(/^(\d{1,2}\/\d{1,2}\/\d{4})@(\d{1,2}:\d{2})$/);
+                    return m ? m[1] + ' \u00b7 ' + m[2] : raw;
+                };
+                const updateVer = formatUpdateVer((verText || '').trim()) || (window.SMT_VERSION ? 'v' + window.SMT_VERSION : '');
+                // Current updatelogs.txt format: one release per line,
+                // "Title \Description" (the launcher splits on the backslash).
+                // Fall back to the old blank-line-block format and strip the
+                // legacy "Title:" prefix so older files still render.
+                const releaseLines = t.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                if (releaseLines.some(line => line.indexOf('\\') > -1)) {
+                    releaseLines.slice(0, 8).forEach(line => {
+                        const sep = line.indexOf('\\');
+                        const title = (sep > -1 ? line.slice(0, sep) : line).trim().replace(/^Title:\s*/i, '');
+                        const desc = sep > -1 ? line.slice(sep + 1).trim() : '';
+                        if (!title) return;
+                        seen.add(line.toLowerCase());
+                        items.push({ title: title, body: desc ? [desc] : [] });
+                    });
+                } else {
+                    t.split(/\r?\n\s*\r?\n/).map(b => b.split(/\r?\n/).map(s => s.trim()).filter(Boolean)).filter(b => b.length).slice(0, 8).forEach(lines => {
+                        seen.add(lines.join(' ').toLowerCase());
+                        items.push({ title: lines[0].replace(/^Title:\s*/i, ''), body: lines.slice(1) });
+                    });
+                }
                 (Array.isArray(commits) ? commits : []).forEach(c => {
                     if (items.length >= 8) return;
                     const msg = (c && c.commit && c.commit.message) || '';
