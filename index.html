@@ -660,17 +660,20 @@
                 list.innerHTML = '';
                 items.forEach((it, idx) => {
                     const li = document.createElement('li');
-                    const head = document.createElement('button');
-                    head.type = 'button';
-                    head.className = 'cl-toggle';
-                    const chev = document.createElement('span');
-                    chev.className = 'cl-chev';
-                    chev.innerHTML = '<i class="fas fa-chevron-down" aria-hidden="true"></i>';
                     if (it.title) {
-                        li.className = 'is-release open';
-                        head.classList.add('cl-head');
-                        head.setAttribute('aria-expanded', 'true');
-                        head.setAttribute('aria-label', 'Collapse details for ' + it.title);
+                        // Releases without a description have nothing to expand,
+                        // so render a plain row instead of a toggle.
+                        const hasBody = it.body.length > 0;
+                        li.className = 'is-release' + (hasBody ? ' open' : '');
+                        const head = document.createElement(hasBody ? 'button' : 'div');
+                        if (hasBody) {
+                            head.type = 'button';
+                            head.className = 'cl-toggle cl-head';
+                            head.setAttribute('aria-expanded', 'true');
+                            head.setAttribute('aria-label', 'Collapse details for ' + it.title);
+                        } else {
+                            head.className = 'cl-head cl-head-static';
+                        }
                         const icon = document.createElement('span');
                         icon.className = 'cl-icon';
                         icon.innerHTML = '<i class="fas fa-tag" aria-hidden="true"></i>';
@@ -691,19 +694,32 @@
                             pill.textContent = 'Latest';
                             head.appendChild(pill);
                         }
-                        head.appendChild(chev);
+                        if (hasBody) {
+                            const chev = document.createElement('span');
+                            chev.className = 'cl-chev';
+                            chev.innerHTML = '<i class="fas fa-chevron-down" aria-hidden="true"></i>';
+                            head.appendChild(chev);
+                        }
                         li.appendChild(head);
-                        const wrap = document.createElement('div');
-                        wrap.className = 'cl-body-wrap';
-                        it.body.forEach(line => {
-                            const p = document.createElement('div');
-                            p.className = 'changelog-body';
-                            p.textContent = line;
-                            wrap.appendChild(p);
-                        });
-                        li.appendChild(wrap);
+                        if (hasBody) {
+                            const wrap = document.createElement('div');
+                            wrap.className = 'cl-body-wrap';
+                            it.body.forEach(line => {
+                                const p = document.createElement('div');
+                                p.className = 'changelog-body';
+                                p.textContent = line;
+                                wrap.appendChild(p);
+                            });
+                            li.appendChild(wrap);
+                        }
                     } else {
                         li.className = 'is-commit';
+                        const head = document.createElement('button');
+                        head.type = 'button';
+                        head.className = 'cl-toggle';
+                        const chev = document.createElement('span');
+                        chev.className = 'cl-chev';
+                        chev.innerHTML = '<i class="fas fa-chevron-down" aria-hidden="true"></i>';
                         head.classList.add('cl-commit-head');
                         head.setAttribute('aria-expanded', 'false');
                         head.setAttribute('aria-label', 'Expand details for ' + it.text);

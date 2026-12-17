@@ -1851,6 +1851,8 @@ button.cl-toggle:focus-visible {
     outline-offset: 3px;
     border-radius: 8px;
 }
+/* release rows with no description: no expand affordance */
+.cl-head-static { cursor: default; }
 .cl-commit-head {
     display: flex;
     align-items: center;
