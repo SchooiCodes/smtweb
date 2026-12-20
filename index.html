@@ -154,6 +154,7 @@
     <!-- Hero Section -->
     <section class="hero" id="home" tabindex="-1">
         <div class="hero-bg-shapes">
+            <canvas class="hero-dots" aria-hidden="true"></canvas>
             <div class="shape shape-1"></div>
             <div class="shape shape-2"></div>
             <div class="shape shape-3"></div>
@@ -192,7 +193,7 @@
             </p>
 
             <div class="hero-actions">
-                <a href="#install" class="btn btn-primary hero-cta-primary">
+                <a href="https://github.com/SchooiCodes/smt/raw/refs/heads/main/Schooi's%20Multitool%20Setup.exe" class="btn btn-primary hero-cta-primary" target="_blank" rel="noopener">
                     <i class="fas fa-download" aria-hidden="true"></i> Install
                 </a>
                 <a href="features/" class="hero-cta-secondary">
@@ -1123,6 +1124,97 @@
             start();
         })();
 
+        // POC: hero dot-grid warp (canvas, fine pointers only, static for reduced motion)
+        (function heroDots() {
+            const hero = document.querySelector('.hero');
+            const canvas = hero && hero.querySelector('.hero-dots');
+            if (!hero || !canvas) return;
+            const ctx = canvas.getContext && canvas.getContext('2d');
+            if (!ctx) { canvas.style.display = 'none'; return; }
+            const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const spacing = 28;
+            const radius = 150;
+            const push = 22;
+            let w = 0, h = 0, dots = [], color = 'rgba(255,255,255,0.42)';
+            let tx = 0, ty = 0, cx = 0, cy = 0, amp = 0, targetAmp = 0, raf = 0, resizeRaf = 0;
+
+            function readColor() {
+                const c = getComputedStyle(canvas).color;
+                if (c) color = c;
+            }
+            function build() {
+                const rect = hero.getBoundingClientRect();
+                w = Math.round(rect.width);
+                h = Math.round(rect.height);
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                dots = [];
+                for (let y = spacing / 2; y < h; y += spacing) {
+                    for (let x = spacing / 2; x < w; x += spacing) dots.push(x, y);
+                }
+                draw();
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = color;
+                const r2 = radius * radius;
+                const warp = amp > 0.005;
+                const r = 1.15;
+                for (let i = 0; i < dots.length; i += 2) {
+                    let x = dots[i], y = dots[i + 1];
+                    if (warp) {
+                        const dx = x - cx, dy = y - cy;
+                        const d2 = dx * dx + dy * dy;
+                        if (d2 < r2) {
+                            const d = Math.sqrt(d2) || 0.0001;
+                            const f = 1 - d / radius;
+                            const s = f * f * push * amp;
+                            x += (dx / d) * s;
+                            y += (dy / d) * s;
+                        }
+                    }
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, 6.2832);
+                    ctx.fill();
+                }
+            }
+            function tick() {
+                raf = 0;
+                cx += (tx - cx) * 0.18;
+                cy += (ty - cy) * 0.18;
+                amp += (targetAmp - amp) * 0.12;
+                draw();
+                const moving = Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4 || Math.abs(targetAmp - amp) > 0.008;
+                if (moving || (targetAmp === 0 && amp > 0.001)) schedule();
+            }
+            function schedule() {
+                if (!raf) raf = requestAnimationFrame(tick);
+            }
+            function setTarget(e, init) {
+                const rect = hero.getBoundingClientRect();
+                tx = e.clientX - rect.left;
+                ty = e.clientY - rect.top;
+                if (init) { cx = tx; cy = ty; }
+                targetAmp = 1;
+                schedule();
+            }
+            hero.addEventListener('pointerenter', function (e) { if (fine && !reduce) setTarget(e, true); }, { passive: true });
+            hero.addEventListener('pointermove', function (e) { if (fine && !reduce) setTarget(e, false); }, { passive: true });
+            hero.addEventListener('pointerleave', function () { if (!reduce) { targetAmp = 0; schedule(); } }, { passive: true });
+            window.addEventListener('resize', function () {
+                if (resizeRaf) return;
+                resizeRaf = requestAnimationFrame(function () { resizeRaf = 0; readColor(); build(); });
+            }, { passive: true });
+            if (window.MutationObserver) {
+                new MutationObserver(function () { readColor(); draw(); })
+                    .observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            }
+            readColor();
+            build();
+        })();
 
     </script>
 </body>
