@@ -1463,32 +1463,32 @@ body.light-mode .hero-title .gradient-text {
 .hero-inner {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 84px;
+    gap: 64px;
     align-items: center;
-    max-width: 1660px;
+    max-width: 1400px;
     text-align: left;
 }
 .hero-inner .hero-tagline { margin-left: 0; margin-right: auto; }
 .hero-copy { min-width: 0; }
-.hero-copy .hero-title { margin-bottom: 26px; font-size: clamp(3.4rem, 8vw, 7.2rem); }
-.hero-copy .hero-tagline { margin-bottom: 26px; max-width: 42ch; font-size: 1.8rem; line-height: 1.45; }
+.hero-copy .hero-title { margin-bottom: 20px; font-size: clamp(2.8rem, 6.6vw, 5.8rem); }
+.hero-copy .hero-tagline { margin-bottom: 20px; max-width: 44ch; font-size: 1.5rem; line-height: 1.5; }
 
 /* Hero actions: labeled primary + secondary, GitHub star as the tertiary icon */
-.hero-actions { display: flex; gap: 18px; justify-content: flex-start; align-items: center; flex-wrap: wrap; margin-bottom: 0; }
+.hero-actions { display: flex; gap: 14px; justify-content: flex-start; align-items: center; flex-wrap: wrap; margin-bottom: 0; }
 .hero-actions .btn,
-.hero-cta-secondary { min-height: 68px; justify-content: center; font-size: 1.3rem; }
-.hero-actions .btn { padding-left: 40px; padding-right: 40px; }
+.hero-cta-secondary { min-height: 58px; justify-content: center; font-size: 1.12rem; }
+.hero-actions .btn { padding-left: 32px; padding-right: 32px; }
 .hero-cta-secondary {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    padding: 22px 40px;
+    gap: 10px;
+    padding: 18px 30px;
     border-radius: 50px;
     border: 1px solid var(--card-border);
     color: var(--text-primary);
     text-decoration: none;
     font-weight: 600;
-    font-size: 1.3rem;
+    font-size: 1.12rem;
     transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 .hero-cta-secondary:hover {
@@ -1497,13 +1497,13 @@ body.light-mode .hero-title .gradient-text {
     background: rgba(99, 102, 241, 0.08);
 }
 .hero-icon-btn {
-    width: 76px;
-    height: 76px;
-    border-radius: 16px;
+    width: 62px;
+    height: 62px;
+    border-radius: 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.9rem;
+    font-size: 1.5rem;
     text-decoration: none;
     border: 1px solid var(--card-border);
     background: transparent;
@@ -1521,7 +1521,7 @@ body.light-mode .hero-star { color: #a16207; }
     position: relative;
     aspect-ratio: 979 / 512;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 16px;
     border: 1px solid var(--card-border);
     background: var(--card-bg);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
@@ -1583,10 +1583,10 @@ body.light-mode .hero-carousel-viewport { box-shadow: 0 24px 60px rgba(20, 20, 4
     transform: translateY(-50%);
     z-index: 5;
     pointer-events: auto;
-    width: 64px;
-    height: 64px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
-    font-size: 1.4rem;
+    font-size: 1.1rem;
     border: 1px solid rgba(255, 255, 255, 0.28);
     background: rgba(10, 10, 20, 0.55);
     color: #ffffff;
@@ -1605,12 +1605,12 @@ body.light-mode .hero-carousel-viewport { box-shadow: 0 24px 60px rgba(20, 20, 4
     .hero-carousel-btn { opacity: 1; pointer-events: auto; }
 }
 .hero-carousel-btn:hover { background: rgba(10, 10, 20, 0.78); color: #ffffff; }
-.hero-carousel-btn.prev { left: 14px; }
-.hero-carousel-btn.next { right: 14px; }
-.hero-carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
+.hero-carousel-btn.prev { left: 10px; }
+.hero-carousel-btn.next { right: 10px; }
+.hero-carousel-dots { display: flex; justify-content: center; gap: 4px; margin-top: 18px; }
 .hero-carousel-dots button {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -1621,27 +1621,20 @@ body.light-mode .hero-carousel-viewport { box-shadow: 0 24px 60px rgba(20, 20, 4
 }
 .hero-carousel-dots button::after {
     content: "";
-    width: 14px;
-    height: 14px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: var(--card-border);
     transition: transform 0.2s ease, background 0.2s ease;
 }
 .hero-carousel-dots button.is-active::after { background: var(--accent); transform: scale(1.35); }
 @media (max-width: 860px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; text-align: center; }
     .hero-inner .hero-tagline { margin-left: auto; margin-right: auto; }
     .hero-actions { justify-content: center; }
     .hero-carousel { order: 0; }
-    .hero-copy .hero-title { font-size: clamp(3rem, 11vw, 5.2rem); }
-    .hero-copy .hero-tagline { font-size: 1.4rem; }
-}
-@media (max-width: 480px) {
-    .hero-copy .hero-title { font-size: 2.9rem; }
-    .hero-copy .hero-tagline { font-size: 1.2rem; }
-    .hero-actions .btn,
-    .hero-cta-secondary { min-height: 58px; font-size: 1.15rem; padding-left: 28px; padding-right: 28px; }
-    .hero-icon-btn { width: 58px; height: 58px; font-size: 1.5rem; }
+    .hero-copy .hero-title { font-size: clamp(2.6rem, 10vw, 4.4rem); }
+    .hero-copy .hero-tagline { font-size: 1.25rem; }
 }
 
 @media (max-width: 900px) {
@@ -2248,7 +2241,7 @@ body.light-mode .hero-carousel-viewport > .hero-skeleton {
     visibility: hidden;
     transition: opacity 0.25s ease, visibility 0s linear 0.25s;
 }
-.hero-skeleton .sk-hero-line { height: clamp(10px, 1.5vw, 16px); border-radius: 999px; }
+.hero-skeleton .sk-hero-line { height: clamp(8px, 1.2vw, 12px); border-radius: 999px; }
 .hero-skeleton .sk-hero-line:nth-child(1) { width: 34%; }
 .hero-skeleton .sk-hero-line:nth-child(2) { width: 72%; }
 .hero-skeleton .sk-hero-line:nth-child(3) { width: 58%; }
