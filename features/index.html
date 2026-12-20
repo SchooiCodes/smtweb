@@ -454,7 +454,13 @@
 
     <!-- Filter bar: categories, sort, options -->
     <div class="catalog-bar container">
-        <div class="category-chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+        <div class="category-chips" id="categoryChips" role="group" aria-label="Filter by category">
+            <span class="skeleton sk-cat-pill" aria-hidden="true"></span>
+            <span class="skeleton sk-cat-pill" aria-hidden="true"></span>
+            <span class="skeleton sk-cat-pill" aria-hidden="true"></span>
+            <span class="skeleton sk-cat-pill" aria-hidden="true"></span>
+            <span class="skeleton sk-cat-pill" aria-hidden="true"></span>
+        </div>
         <div class="toolbar-controls">
             <div class="cat-drop" id="sortDrop">
                 <button type="button" class="category-select" id="sortButton" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort tools">
@@ -504,7 +510,46 @@
 
     <!-- Tools -->
     <section class="container">
-        <div id="toolsContainer"></div>
+        <div id="toolsContainer">
+            <div class="tools-grid" aria-hidden="true">
+                <article class="tool-card sk-card">
+                    <div class="card-top"><span class="skeleton sk-icon"></span><span class="skeleton sk-title"></span></div>
+                    <div class="skeleton sk-desc"></div>
+                    <div class="skeleton sk-desc short"></div>
+                    <div class="card-meta"><span class="skeleton sk-chip"></span><span class="skeleton sk-chip wide"></span><span class="skeleton sk-toggle"></span></div>
+                </article>
+                <article class="tool-card sk-card">
+                    <div class="card-top"><span class="skeleton sk-icon"></span><span class="skeleton sk-title"></span></div>
+                    <div class="skeleton sk-desc"></div>
+                    <div class="skeleton sk-desc short"></div>
+                    <div class="card-meta"><span class="skeleton sk-chip"></span><span class="skeleton sk-chip wide"></span><span class="skeleton sk-toggle"></span></div>
+                </article>
+                <article class="tool-card sk-card">
+                    <div class="card-top"><span class="skeleton sk-icon"></span><span class="skeleton sk-title"></span></div>
+                    <div class="skeleton sk-desc"></div>
+                    <div class="skeleton sk-desc short"></div>
+                    <div class="card-meta"><span class="skeleton sk-chip"></span><span class="skeleton sk-chip wide"></span><span class="skeleton sk-toggle"></span></div>
+                </article>
+                <article class="tool-card sk-card">
+                    <div class="card-top"><span class="skeleton sk-icon"></span><span class="skeleton sk-title"></span></div>
+                    <div class="skeleton sk-desc"></div>
+                    <div class="skeleton sk-desc short"></div>
+                    <div class="card-meta"><span class="skeleton sk-chip"></span><span class="skeleton sk-chip wide"></span><span class="skeleton sk-toggle"></span></div>
+                </article>
+                <article class="tool-card sk-card">
+                    <div class="card-top"><span class="skeleton sk-icon"></span><span class="skeleton sk-title"></span></div>
+                    <div class="skeleton sk-desc"></div>
+                    <div class="skeleton sk-desc short"></div>
+                    <div class="card-meta"><span class="skeleton sk-chip"></span><span class="skeleton sk-chip wide"></span><span class="skeleton sk-toggle"></span></div>
+                </article>
+                <article class="tool-card sk-card">
+                    <div class="card-top"><span class="skeleton sk-icon"></span><span class="skeleton sk-title"></span></div>
+                    <div class="skeleton sk-desc"></div>
+                    <div class="skeleton sk-desc short"></div>
+                    <div class="card-meta"><span class="skeleton sk-chip"></span><span class="skeleton sk-chip wide"></span><span class="skeleton sk-toggle"></span></div>
+                </article>
+            </div>
+        </div>
         <p id="noResults" class="no-results" hidden aria-live="polite">
             <i class="fas fa-search" aria-hidden="true"></i>
             No matches. Try another word or category.

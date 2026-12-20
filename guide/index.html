@@ -131,7 +131,36 @@
     </section>
 
     <section class="container" style="padding-bottom:60px">
-        <div id="guideGroups"></div>
+        <div id="guideGroups" aria-busy="true">
+            <div aria-hidden="true">
+                <div class="skeleton sk-guide-heading"></div>
+                <div class="skeleton sk-guide-sub"></div>
+                <div class="sk-guide-row">
+                    <span class="skeleton sk-guide-cmd"></span>
+                    <span class="skeleton sk-guide-aka"></span>
+                    <span class="skeleton sk-guide-what"></span>
+                    <span class="skeleton sk-guide-what short"></span>
+                </div>
+                <div class="sk-guide-row">
+                    <span class="skeleton sk-guide-cmd"></span>
+                    <span class="skeleton sk-guide-aka"></span>
+                    <span class="skeleton sk-guide-what"></span>
+                    <span class="skeleton sk-guide-what short"></span>
+                </div>
+                <div class="sk-guide-row">
+                    <span class="skeleton sk-guide-cmd"></span>
+                    <span class="skeleton sk-guide-aka"></span>
+                    <span class="skeleton sk-guide-what"></span>
+                    <span class="skeleton sk-guide-what short"></span>
+                </div>
+                <div class="sk-guide-row">
+                    <span class="skeleton sk-guide-cmd"></span>
+                    <span class="skeleton sk-guide-aka"></span>
+                    <span class="skeleton sk-guide-what"></span>
+                    <span class="skeleton sk-guide-what short"></span>
+                </div>
+            </div>
+        </div>
         <p id="guideEmpty" class="guide-empty" hidden>No matches. Try another word.</p>
         <noscript><p class="guide-empty">Enable JavaScript to browse the searchable SMT field guide.</p></noscript>
     </section>
@@ -303,6 +332,7 @@
                     ).join('') + '</div>';
             }).join('');
             emptyEl.hidden = shown !== 0;
+            groupsEl.setAttribute('aria-busy', 'false');
         }
         searchEl.addEventListener('input', renderGuide);
         renderGuide();

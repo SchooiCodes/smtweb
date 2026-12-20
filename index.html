@@ -163,7 +163,14 @@
         <div class="hero-inner">
 
             <div class="hero-carousel" id="heroCarousel" role="region" aria-roledescription="carousel" aria-label="Schooi's Multitool screenshots">
-                <div class="hero-carousel-viewport">
+                <div class="hero-carousel-viewport" aria-busy="true">
+                    <div class="hero-skeleton" aria-hidden="true">
+                        <span class="skeleton sk-hero-line"></span>
+                        <span class="skeleton sk-hero-line"></span>
+                        <span class="skeleton sk-hero-line"></span>
+                        <span class="skeleton sk-hero-line"></span>
+                        <span class="skeleton sk-hero-line"></span>
+                    </div>
                     <button class="hero-shot-btn" id="heroShotBtn" type="button" aria-label="Open screenshot larger" aria-haspopup="dialog">
                         <img class="hero-shot" id="heroShot" src="images/SMT_about.png" width="1919" height="1040" alt="Schooi's Multitool about screen in a console window" decoding="async" fetchpriority="high">
                     </button>
@@ -181,7 +188,7 @@
                 Schooi's <span class="gradient-text">Multitool</span>
             </h1>
             <p class="hero-tagline" id="heroTagline">
-                Free, open-source Windows multitool. 150 tools in one console — networking, tweaks, apps, games and more.
+                Free, open-source Windows multitool. 150 tools in one console - networking, tweaks, apps, games and more.
             </p>
 
             <div class="hero-actions">
@@ -248,7 +255,7 @@
                     <summary><i class="fas fa-shield-alt"></i> Verify before you run <span class="summary-hint">optional</span></summary>
                     <div class="verify-body">
                         <p class="install-note" style="border:none;margin:0;padding:0 0 14px;">After downloading, run <code>Get-FileHash "Schooi's Multitool Setup.exe"</code> and compare the output with the live hash of the current release:</p>
-                        <div class="install-cmd"><code id="setupHash">fetching live hash...</code><button class="copy-btn copy-inline" id="hashCopyBtn" type="button" disabled aria-label="Copy hash"><i class="fas fa-copy"></i></button></div>
+                        <div class="install-cmd"><code id="setupHash" class="is-loading" aria-busy="true"><span class="skeleton sk-hash" aria-hidden="true"></span><span class="sr-only">Fetching live hash...</span></code><button class="copy-btn copy-inline" id="hashCopyBtn" type="button" disabled aria-label="Copy hash"><i class="fas fa-copy"></i></button></div>
                         <p class="install-note" style="margin-bottom:0;">Also scanned on <a id="vtLink" href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a> (link points at this exact hash once loaded). First run: <strong>1.</strong> open PowerShell as admin and paste the command above. <strong>2.</strong> when flagged, verify the hash, then allow. <strong>3.</strong> pick a number in the console menu.</p>
                     </div>
                 </details>
@@ -263,8 +270,44 @@
                 <h2 class="section-title">Latest changes</h2>
                 <p class="section-description">Fresh out of the repo - releases first, then recent commits. Select any entry for details.</p>
             </div>
-            <ul class="changelog-list" id="changelogList">
-                <li>Loading latest changes...</li>
+            <p class="sr-only" id="changelogStatus" role="status">Loading latest changes...</p>
+            <ul class="changelog-list" id="changelogList" aria-busy="true">
+                <li class="cl-skeleton" aria-hidden="true">
+                    <span class="skeleton cl-sk-icon"></span>
+                    <span class="cl-sk-lines">
+                        <span class="skeleton cl-sk-title"></span>
+                        <span class="skeleton cl-sk-desc"></span>
+                        <span class="skeleton cl-sk-desc short"></span>
+                    </span>
+                    <span class="skeleton cl-sk-pill"></span>
+                </li>
+                <li class="cl-skeleton" aria-hidden="true">
+                    <span class="skeleton cl-sk-icon"></span>
+                    <span class="cl-sk-lines">
+                        <span class="skeleton cl-sk-title"></span>
+                        <span class="skeleton cl-sk-desc"></span>
+                        <span class="skeleton cl-sk-desc short"></span>
+                    </span>
+                    <span class="skeleton cl-sk-pill"></span>
+                </li>
+                <li class="cl-skeleton" aria-hidden="true">
+                    <span class="skeleton cl-sk-icon"></span>
+                    <span class="cl-sk-lines">
+                        <span class="skeleton cl-sk-title"></span>
+                        <span class="skeleton cl-sk-desc"></span>
+                        <span class="skeleton cl-sk-desc short"></span>
+                    </span>
+                    <span class="skeleton cl-sk-pill"></span>
+                </li>
+                <li class="cl-skeleton" aria-hidden="true">
+                    <span class="skeleton cl-sk-icon"></span>
+                    <span class="cl-sk-lines">
+                        <span class="skeleton cl-sk-title"></span>
+                        <span class="skeleton cl-sk-desc"></span>
+                        <span class="skeleton cl-sk-desc short"></span>
+                    </span>
+                    <span class="skeleton cl-sk-pill"></span>
+                </li>
             </ul>
             <p style="text-align:center;margin-top:18px;color:var(--text-secondary);font-size:.95rem"><a href="https://github.com/SchooiCodes/smt/commits/main" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Full history on GitHub</a></p>
         </div>
@@ -561,12 +604,17 @@
             const hashEl = document.getElementById('setupHash');
             const vtEl = document.getElementById('vtLink');
             const copyBtn = document.getElementById('hashCopyBtn');
+            function hashDone(text) {
+                hashEl.textContent = text;
+                hashEl.classList.remove('is-loading');
+                hashEl.removeAttribute('aria-busy');
+            }
             if (!hashEl || !window.crypto || !crypto.subtle || !window.fetch) {
-                if (hashEl) hashEl.textContent = 'unavailable - check manually on GitHub';
+                if (hashEl) hashDone('unavailable - check manually on GitHub');
                 return;
             }
             function showHash(hex) {
-                hashEl.textContent = hex;
+                hashDone(hex);
                 if (vtEl) vtEl.href = 'https://www.virustotal.com/gui/file/' + hex + '/detection';
                 if (copyBtn) copyBtn.disabled = false;
             }
@@ -586,7 +634,7 @@
                 })
                 .catch(err => {
                     console.warn('[SMT] live hash failed:', err && err.message);
-                    hashEl.textContent = 'offline - check manually on GitHub';
+                    hashDone('offline - check manually on GitHub');
                 });
         })();
 
@@ -594,7 +642,17 @@
         // commit subjects so the section never looks empty. Newest first, max 8.
         (function liveChangelog() {
             const list = document.getElementById('changelogList');
-            if (!list || !window.fetch) return;
+            const status = document.getElementById('changelogStatus');
+            if (!list) return;
+            function settleChangelog(message) {
+                list.setAttribute('aria-busy', 'false');
+                if (status) status.textContent = message;
+            }
+            if (!window.fetch) {
+                list.innerHTML = '<li>Couldn\'t load the latest changes - see the full history on GitHub below.</li>';
+                settleChangelog('Couldn\'t load the latest changes.');
+                return;
+            }
             const fileReq = fetchFirst([
                 'https://raw.githubusercontent.com/SchooiCodes/smt/refs/heads/main/updatelogs.txt',
                 'https://cdn.jsdelivr.net/gh/SchooiCodes/smt@main/updatelogs.txt'
@@ -780,10 +838,12 @@
                     btn.setAttribute('aria-label', (open ? 'Collapse details for ' : 'Expand details for ') + (label.textContent || 'entry'));
                     panel.hidden = !open;
                 });
+                settleChangelog('Latest changes loaded.');
             })
                 .catch(err => {
                     console.warn('[SMT] live changelog failed:', err && err.message);
                     list.innerHTML = '<li>Couldn\'t load the latest changes - see the full history on GitHub below.</li>';
+                    settleChangelog('Couldn\'t load the latest changes.');
                 });
         })();
         function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
@@ -935,7 +995,23 @@
             const shot = document.getElementById('heroShot');
             const carousel = document.getElementById('heroCarousel');
             const shotBtn = document.getElementById('heroShotBtn');
+            const viewport = shot && shot.closest('.hero-carousel-viewport');
             if (!shot || !carousel) return;
+            function markLoaded() {
+                if (!viewport) return;
+                viewport.classList.add('is-loaded');
+                viewport.setAttribute('aria-busy', 'false');
+            }
+            function markLoading() {
+                if (!viewport) return;
+                viewport.classList.remove('is-loaded');
+                viewport.setAttribute('aria-busy', 'true');
+            }
+            if (shot.complete) markLoaded();
+            else {
+                shot.addEventListener('load', markLoaded, { once: true });
+                shot.addEventListener('error', markLoaded, { once: true });
+            }
             const slides = [
                 { src: 'images/SMT_about.png', alt: "Schooi's Multitool about screen in a console window" },
                 { src: 'images/screenshots/cmd_FfJ08McL6j.png', alt: "Schooi's Multitool tools menu listing apps, networking, fixes and utilities" },
@@ -961,16 +1037,23 @@
                 return d;
             });
             function render() {
+                markLoading();
                 shot.classList.add('is-switching');
                 var slide = slides[active];
-                var finish = function () { shot.classList.remove('is-switching'); };
+                var settle = function () {
+                    shot.classList.remove('is-switching');
+                    markLoaded();
+                };
                 setTimeout(function () {
                     shot.src = slide.src;
                     shot.alt = slide.alt;
-                    if (shot.complete) finish();
-                    else shot.addEventListener('load', finish, { once: true });
+                    if (shot.complete) settle();
+                    else {
+                        shot.addEventListener('load', settle, { once: true });
+                        shot.addEventListener('error', settle, { once: true });
+                    }
                 }, 180);
-                setTimeout(finish, 800);
+                setTimeout(function () { shot.classList.remove('is-switching'); }, 800);
                 paint();
             }
             function paint() {
