@@ -169,24 +169,25 @@
         </div>
         <div class="hero-inner">
 
-            <div class="hero-carousel" id="heroCarousel" role="region" aria-roledescription="carousel" aria-label="Schooi's Multitool screenshots">
-                <div class="hero-carousel-viewport" aria-busy="true">
-                    <div class="hero-skeleton" aria-hidden="true">
-                        <span class="skeleton sk-hero-line"></span>
-                        <span class="skeleton sk-hero-line"></span>
-                        <span class="skeleton sk-hero-line"></span>
-                        <span class="skeleton sk-hero-line"></span>
-                        <span class="skeleton sk-hero-line"></span>
+            <div class="hl-showcase hero-showcase">
+                <div class="hl-window" id="hlShowcase" aria-roledescription="carousel" aria-label="Schooi's Multitool screenshots">
+                    <div class="hl-window-bar">
+                        <div class="hl-window-title">
+                            <i class="fas fa-terminal" aria-hidden="true"></i>
+                            <span id="hlShowcaseCaption">About SMT</span>
+                        </div>
+                        <div class="hl-window-count" id="hlShowcaseCount">1 / 6</div>
                     </div>
-                    <button class="hero-shot-btn" id="heroShotBtn" type="button" aria-label="Open screenshot larger" aria-haspopup="dialog">
-                        <img class="hero-shot" id="heroShot" src="images/SMT_about.png" width="1919" height="1040" alt="Schooi's Multitool about screen in a console window" decoding="async" fetchpriority="high">
-                    </button>
+                    <div class="hl-window-viewport">
+                        <img class="hl-shot is-active" id="hlShowcaseShot" src="images/SMT_about.png" alt="Schooi's Multitool about screen in a console window" loading="eager" fetchpriority="high" decoding="async">
+                    </div>
+                    <div class="hl-window-controls">
+                        <button class="hl-nav" type="button" id="hlPrev" aria-label="Previous screenshot" aria-controls="hlShowcaseShot"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <div class="hl-dots" id="hlDots" role="group" aria-label="Choose screenshot"></div>
+                        <button class="hl-nav" type="button" id="hlNext" aria-label="Next screenshot" aria-controls="hlShowcaseShot"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
                 </div>
-                <div class="hero-carousel-controls">
-                    <button class="hero-carousel-btn prev" type="button" id="carouselPrev" aria-label="Previous screenshot" aria-controls="heroShot"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-                    <button class="hero-carousel-btn next" type="button" id="carouselNext" aria-label="Next screenshot" aria-controls="heroShot"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-                </div>
-                <div class="hero-carousel-dots" id="carouselDots" role="group" aria-label="Choose screenshot"></div>
+
             </div>
 
             <div class="hero-copy">
@@ -208,10 +209,8 @@
                 <a href="https://github.com/SchooiCodes/smt" class="hero-icon-btn hero-star" target="_blank" rel="noopener" aria-label="Star on GitHub" title="Star on GitHub"><i class="far fa-star star-outline" aria-hidden="true"></i><i class="fas fa-star star-fill" aria-hidden="true"></i></a>
             </div>
 
-            </div>
         </div>
     </section>
-
 
     <!-- Install Section -->
     <section id="install" class="downloads-section">
@@ -617,8 +616,168 @@
             sub('footerTag', /\d+ tools in one console/, n + ' tools in one console');
             if (browseAll) browseAll.textContent = 'browse all ' + n + ' \u2192';
             if (heroSearch) heroSearch.setAttribute('aria-label', 'Search all ' + n + ' tools');
+            const hlCount = document.getElementById('hlToolCount');
+            if (hlCount) { hlCount.setAttribute('data-count-to', n); hlCount.textContent = String(n); }
         }
         applyToolCount(TOTAL);
+
+        // Showcase carousel (hero) + optional highlights reveal
+        (function initHighlights() {
+            const section = document.getElementById('highlights');
+            const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const revealEls = section ? Array.prototype.slice.call(section.querySelectorAll('[data-reveal]')) : [];
+            const nums = section ? Array.prototype.slice.call(section.querySelectorAll('[data-count-to]')) : [];
+            function countUp(el) {
+                const target = parseInt(el.getAttribute('data-count-to'), 10) || 0;
+                const prefix = el.getAttribute('data-prefix') || '';
+                const suffix = el.getAttribute('data-suffix') || '';
+                if (reduce) { el.textContent = prefix + target + suffix; return; }
+                const duration = 1100;
+                const start = performance.now();
+                function tick(now) {
+                    const p = Math.min(1, (now - start) / duration);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    el.textContent = prefix + Math.round(target * eased) + suffix;
+                    if (p < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            }
+            if (section) {
+                if (reduce || !('IntersectionObserver' in window)) {
+                    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+                    nums.forEach(countUp);
+                } else {
+                    section.classList.add('hl-animate');
+                    const revealIO = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (!entry.isIntersecting) return;
+                            entry.target.classList.add('is-in');
+                            revealIO.unobserve(entry.target);
+                        });
+                    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                    revealEls.forEach(function (el) { revealIO.observe(el); });
+                    const stats = section.querySelector('.hl-stats');
+                    if (stats && nums.length) {
+                        let counted = false;
+                        const countIO = new IntersectionObserver(function (entries) {
+                            entries.forEach(function (entry) {
+                                if (!entry.isIntersecting || counted) return;
+                                counted = true;
+                                nums.forEach(countUp);
+                                countIO.disconnect();
+                            });
+                        }, { threshold: 0.35 });
+                        countIO.observe(stats);
+                    }
+                }
+            }
+
+            // Showcase carousel (reuses the same screenshots as the hero carousel)
+            const slides = [
+                { src: 'images/SMT_about.png', alt: "Schooi's Multitool about screen in a console window", caption: 'About SMT' },
+                { src: 'images/screenshots/cmd_FfJ08McL6j.png', alt: "Schooi's Multitool tools menu listing apps, networking, fixes and utilities", caption: 'Tools menu' },
+                { src: 'images/screenshots/cmd_nU6RdQm04D.png', alt: 'System Administration menu with user, USB and cleanup tools', caption: 'System administration' },
+                { src: 'images/screenshots/cmd_oycDxqHJ2F.png', alt: 'Apps category menu', caption: 'Apps menu' },
+                { src: 'images/screenshots/cmd_ejXoIuMgnb.png', alt: 'Info screen showing Windows version, install path and update status', caption: 'Info screen' },
+                { src: 'images/screenshots/cmd_E0FELXe2PM.png', alt: 'Settings menu with terminal and disclaimer options', caption: 'Settings' }
+            ];
+            const shot = document.getElementById('hlShowcaseShot');
+            const caption = document.getElementById('hlShowcaseCaption');
+            const count = document.getElementById('hlShowcaseCount');
+            const prev = document.getElementById('hlPrev');
+            const next = document.getElementById('hlNext');
+            const dotsWrap = document.getElementById('hlDots');
+            const thumbs = Array.prototype.slice.call(document.querySelectorAll('.hl-thumb'));
+            const showcase = document.getElementById('hlShowcase');
+            if (!shot || !caption || !count || !prev || !next || !dotsWrap || !showcase) return;
+
+            let idx = 0;
+            let timer = null;
+            let hovering = false;
+            const dots = [];
+
+            function renderDots() {
+                dotsWrap.innerHTML = '';
+                slides.forEach(function (_, i) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'hl-dot' + (i === idx ? ' is-active' : '');
+                    b.setAttribute('aria-label', 'Show screenshot ' + (i + 1));
+                    b.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+                    b.addEventListener('click', function () { go(i, true); });
+                    dotsWrap.appendChild(b);
+                    dots.push(b);
+                });
+            }
+            function sync() {
+                const s = slides[idx];
+                caption.textContent = s.caption;
+                count.textContent = (idx + 1) + ' / ' + slides.length;
+                dots.forEach(function (d, i) {
+                    const on = i === idx;
+                    d.classList.toggle('is-active', on);
+                    d.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                thumbs.forEach(function (t, i) {
+                    const on = i === idx;
+                    t.classList.toggle('is-active', on);
+                    t.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+            }
+            function swapTo(nextIdx) {
+                idx = (nextIdx + slides.length) % slides.length;
+                const s = slides[idx];
+                if (reduce) {
+                    shot.src = s.src;
+                    shot.alt = s.alt;
+                    sync();
+                    return;
+                }
+                shot.classList.add('is-swapping');
+                setTimeout(function () {
+                    shot.src = s.src;
+                    shot.alt = s.alt;
+                    // force reflow not needed; removing class after decode/load
+                    if (shot.decode) {
+                        shot.decode().catch(function () {}).then(function () { shot.classList.remove('is-swapping'); });
+                    } else {
+                        shot.classList.remove('is-swapping');
+                    }
+                    sync();
+                }, 180);
+            }
+            function go(nextIdx, user) {
+                swapTo(nextIdx);
+                if (user) restart();
+            }
+            function step(dir) { go(idx + dir, true); }
+            function stop() { if (timer) { clearInterval(timer); timer = null; } }
+            function start() {
+                if (reduce || timer) return;
+                timer = setInterval(function () { if (!hovering && !document.hidden) swapTo(idx + 1); }, 4000);
+            }
+            function restart() { stop(); start(); }
+
+            prev.addEventListener('click', function () { step(-1); });
+            next.addEventListener('click', function () { step(1); });
+            thumbs.forEach(function (t) {
+                t.addEventListener('click', function () {
+                    const i = parseInt(t.getAttribute('data-index'), 10);
+                    if (!isNaN(i)) go(i, true);
+                });
+            });
+            showcase.addEventListener('mouseenter', function () { hovering = true; });
+            showcase.addEventListener('mouseleave', function () { hovering = false; });
+            showcase.addEventListener('focusin', function () { hovering = true; });
+            showcase.addEventListener('focusout', function () { hovering = false; });
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) stop(); else if (!hovering) start();
+            });
+
+            renderDots();
+            sync();
+            start();
+        })();
 
         // Displayed version comes from version.js; static text is the fallback.
         (function applyVersion() {
@@ -1047,138 +1206,7 @@
             });
         })();
 
-        // Hero screenshot carousel: arrow + dot controls, pausable auto-advance.
-        (function heroCarousel() {
-            const shot = document.getElementById('heroShot');
-            const carousel = document.getElementById('heroCarousel');
-            const shotBtn = document.getElementById('heroShotBtn');
-            const viewport = shot && shot.closest('.hero-carousel-viewport');
-            if (!shot || !carousel) return;
-            function markLoaded() {
-                if (!viewport) return;
-                viewport.classList.add('is-loaded');
-                viewport.setAttribute('aria-busy', 'false');
-            }
-            function markLoading() {
-                if (!viewport) return;
-                viewport.classList.remove('is-loaded');
-                viewport.setAttribute('aria-busy', 'true');
-            }
-            if (shot.complete) markLoaded();
-            else {
-                shot.addEventListener('load', markLoaded, { once: true });
-                shot.addEventListener('error', markLoaded, { once: true });
-            }
-            const slides = [
-                { src: 'images/SMT_about.png', alt: "Schooi's Multitool about screen in a console window" },
-                { src: 'images/screenshots/cmd_FfJ08McL6j.png', alt: "Schooi's Multitool tools menu listing apps, networking, fixes and utilities" },
-                { src: 'images/screenshots/cmd_nU6RdQm04D.png', alt: 'System Administration menu with user, USB and cleanup tools' },
-                { src: 'images/screenshots/cmd_oycDxqHJ2F.png', alt: 'Apps category menu' },
-                { src: 'images/screenshots/cmd_ejXoIuMgnb.png', alt: 'Info screen showing Windows version, install path and update status' },
-                { src: 'images/screenshots/cmd_E0FELXe2PM.png', alt: 'Settings menu with terminal and disclaimer options' }
-            ];
-            const dotsWrap = document.getElementById('carouselDots');
-            const prev = document.getElementById('carouselPrev');
-            const next = document.getElementById('carouselNext');
-            const n = slides.length;
-            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let active = 0;
-            let timer = null;
-            let playing = !reduceMotion;
-            const dots = slides.map(function (_, i) {
-                const d = document.createElement('button');
-                d.type = 'button';
-                d.setAttribute('aria-label', 'Go to screenshot ' + (i + 1));
-                d.addEventListener('click', function () { active = i; render(); restart(); });
-                if (dotsWrap) dotsWrap.appendChild(d);
-                return d;
-            });
-            function render() {
-                markLoading();
-                shot.classList.add('is-switching');
-                var slide = slides[active];
-                var settle = function () {
-                    shot.classList.remove('is-switching');
-                    markLoaded();
-                };
-                setTimeout(function () {
-                    shot.src = slide.src;
-                    shot.alt = slide.alt;
-                    if (shot.complete) settle();
-                    else {
-                        shot.addEventListener('load', settle, { once: true });
-                        shot.addEventListener('error', settle, { once: true });
-                    }
-                }, 180);
-                setTimeout(function () { shot.classList.remove('is-switching'); }, 800);
-                paint();
-            }
-            function paint() {
-                dots.forEach(function (d, i) {
-                    d.classList.toggle('is-active', i === active);
-                    if (i === active) d.setAttribute('aria-current', 'true');
-                    else d.removeAttribute('aria-current');
-                });
-            }
-            function stop() { if (timer) { clearInterval(timer); timer = null; } }
-            function start() { stop(); if (playing) timer = setInterval(advance, 5000); }
-            function restart() {
-                // Stay paused while the visitor is hovering or focused inside the carousel.
-                if (carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
-                start();
-            }
-            function advance() { active = (active + 1) % n; render(); }
-            if (prev) prev.addEventListener('click', function () { active = (active - 1 + n) % n; render(); restart(); });
-            if (next) next.addEventListener('click', function () { active = (active + 1) % n; render(); restart(); });
-            carousel.addEventListener('pointerenter', stop);
-            carousel.addEventListener('pointerleave', function () { if (playing) start(); });
-            carousel.addEventListener('focusin', stop);
-            carousel.addEventListener('focusout', function (e) {
-                if (e.relatedTarget && carousel.contains(e.relatedTarget)) return;
-                if (playing) start();
-            });
-            document.addEventListener('visibilitychange', function () {
-                if (document.hidden) stop();
-                else if (playing) start();
-            });
-            const lightbox = document.getElementById('heroLightbox');
-            const lightboxImg = document.getElementById('heroLightboxImg');
-            const lightboxClose = document.getElementById('heroLightboxClose');
-            function openLightbox() {
-                if (!lightbox || !lightboxImg) return;
-                stop();
-                lightboxImg.src = shot.src;
-                lightbox.hidden = false;
-                document.body.style.overflow = 'hidden';
-                if (lightboxClose) lightboxClose.focus();
-            }
-            function closeLightbox() {
-                if (!lightbox) return;
-                lightbox.hidden = true;
-                lightboxImg.src = '';
-                document.body.style.overflow = '';
-                if (shotBtn) shotBtn.focus();
-                if (playing && !carousel.contains(document.activeElement)) start();
-            }
-            if (shotBtn) shotBtn.addEventListener('click', openLightbox);
-            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-            if (lightbox) lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
-            document.addEventListener('keydown', function (e) {
-                if (!lightbox || lightbox.hidden) return;
-                if (e.key === 'Escape') { closeLightbox(); return; }
-                if (e.key === 'Tab') {
-                    e.preventDefault();
-                    if (lightboxClose) lightboxClose.focus();
-                }
-            });
-            // Warm the other slides after load so switching never flashes blank.
-            window.addEventListener('load', function () {
-                slides.slice(1).forEach(function (s) { const img = new Image(); img.src = s.src; });
-            });
-            // The markup already renders the default image: paint its dot, don't fade it in.
-            paint();
-            start();
-        })();
+        // Hero carousel replaced by the showcase carousel (hl-*) initialized in initHighlights().
 
         // POC: hero dot-grid warp (canvas, fine pointers only, static for reduced motion)
         (function heroDots() {
